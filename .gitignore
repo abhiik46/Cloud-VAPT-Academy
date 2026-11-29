@@ -1,0 +1,16 @@
+# Keep credentials, Terraform state, and live assessment evidence private
+.env
+.env.*
+!.env.example
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfplan
+*.pem
+*.key
+.aws/
+.azure/
+credentials.json
+evidence/
+reports/private/
+__pycache__/
