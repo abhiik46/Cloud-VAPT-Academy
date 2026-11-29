@@ -1,0 +1,22 @@
+# Intentionally weak synthetic manifest. For STATIC review only; DO NOT deploy.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: review-only
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: review-only
+  template:
+    metadata:
+      labels:
+        app: review-only
+    spec:
+      automountServiceAccountToken: true
+      containers:
+        - name: example
+          image: nginx:latest
+          securityContext:
+            runAsUser: 0
+            allowPrivilegeEscalation: true
