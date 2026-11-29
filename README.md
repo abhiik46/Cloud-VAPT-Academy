@@ -1,1 +1,66 @@
-# Cloud-VAPT-Academy
+# Cloud VAPT Academy
+
+> A practitioner-oriented, multi-cloud security assessment curriculum: fundamentals, evidence-led vulnerability validation, identity, workload security, threat-informed assessment and enterprise reporting.
+
+![Scope](https://img.shields.io/badge/Scope-AWS%20%7C%20Azure%20%7C%20GCP-blue) ![Pace](https://img.shields.io/badge/Curriculum-24%20weeks-green) ![Labs](https://img.shields.io/badge/Labs-Offline%20first-orange)
+
+## Start here
+
+1. Read the [24-week roadmap](ROADMAP.md).
+2. Read [lab safety and setup](labs/00-safety.md).
+3. Study [cloud fundamentals](docs/01-foundations.md).
+4. Complete [offline assessment lab](labs/01-offline-assessment.md).
+5. Progress through provider playbooks, container security, case studies and the capstone.
+
+## Learning path
+
+```mermaid
+flowchart TD
+  A[Foundations: network, identity, APIs] --> B[AWS assessment]
+  B --> C[Azure and Entra]
+  C --> D[Google Cloud]
+  D --> E[Containers, Kubernetes, IaC and CI/CD]
+  E --> F[Enterprise VAPT and exposure management]
+  F --> G[Threat-informed case studies and detection]
+  G --> H[Multi-cloud capstone and portfolio]
+```
+
+| Section | Material |
+|---|---|
+| Curriculum | [Roadmap](ROADMAP.md) |
+| Foundations | [Cloud basics](docs/01-foundations.md) |
+| AWS | [Assessment playbook](docs/02-aws-assessment.md) |
+| Azure and Entra | [Assessment playbook](docs/03-azure-entra-assessment.md) |
+| Google Cloud | [Assessment playbook](docs/04-gcp-assessment.md) |
+| Cloud native | [Containers, Kubernetes and DevSecOps](docs/05-containers-devsecops.md) |
+| Industrial methodology | [Enterprise lifecycle, CTEM and evidence](docs/06-enterprise-methodology.md) |
+| Incident studies | [APT29, Storm-0558, UNC5537, Codecov, Capital One](case-studies/README.md) |
+| Practical work | [Setup](labs/00-safety.md) · [Inventory](labs/01-offline-assessment.md) · [IaC](labs/02-iac-review.md) · [Incident investigation](labs/03-incident-investigation.md) · [Capstone](labs/04-capstone.md) |
+| Templates | [Engagement scope](templates/engagement.md) · [Finding report](templates/finding.md) |
+| References | [Official docs, standards and open-source tools](RESOURCES.md) |
+
+## First hands-on exercise
+
+From the repository root with Python 3 installed:
+
+```bash
+python3 labs/analyze_inventory.py labs/fixtures/inventory.json
+```
+
+The script reads synthetic local inventory and flags review conditions. It performs no network calls and does not evaluate actual provider permissions. Complete the exercise before proceeding to live, authorized read-only assessment.
+
+## What makes this an industrial curriculum?
+
+- Control plane, identity plane, data plane and workload coverage.
+- Assessment scope, discovery gaps, validation confidence and business risk.
+- Scanner findings reconciled with actual configuration and asset criticality.
+- Detection engineering based on documented incidents, with synthetic exercises.
+- Remediation ownership, rollback, retesting and evidence protection.
+
+## Responsible practice
+
+Use only owned or explicitly authorized environments and follow provider policies. The included fixtures are intentionally synthetic. Do not deploy insecure manifests, test arbitrary targets or publish customer evidence. This is a learning repository, not a production scanner or a claim of professional certification.
+
+## Status
+
+Initial curriculum release. The offline analyzer, fixtures, playbooks and report templates are included. Live cloud labs require your own authorized environment and are not pre-deployed or independently validated here. Contributions should cite primary sources, distinguish facts from hypotheses and include verification and cleanup instructions.
