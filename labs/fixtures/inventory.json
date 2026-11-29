@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "id": "aws-web-01",
+      "provider": "AWS",
+      "owner": "platform",
+      "public": true,
+      "admin_ingress": true,
+      "broad_identity": true,
+      "sensitive_data": false,
+      "audit_logs": true
+    },
+    {
+      "id": "azure-app-01",
+      "provider": "Azure",
+      "owner": "payments",
+      "public": true,
+      "admin_ingress": false,
+      "broad_identity": true,
+      "sensitive_data": true,
+      "audit_logs": false
+    },
+    {
+      "id": "gcp-bucket-01",
+      "provider": "GCP",
+      "owner": "analytics",
+      "public": true,
+      "admin_ingress": false,
+      "broad_identity": false,
+      "sensitive_data": true,
+      "audit_logs": true
+    },
+    {
+      "id": "gcp-api-01",
+      "provider": "GCP",
+      "owner": "product",
+      "public": true,
+      "admin_ingress": false,
+      "broad_identity": false,
+      "sensitive_data": false,
+      "audit_logs": true
+    }
+  ]
+}
