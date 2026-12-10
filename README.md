@@ -4,6 +4,21 @@
 
 ![Scope](https://img.shields.io/badge/Scope-AWS%20%7C%20Azure%20%7C%20GCP-blue) ![Pace](https://img.shields.io/badge/Curriculum-24%20weeks-green) ![Labs](https://img.shields.io/badge/Labs-Offline%20first-orange)
 
+## Interactive academy — new
+
+**[Open the learning portal (GitHub Pages, once enabled)](https://abhiik46.github.io/Cloud-VAPT-Academy/)** · [Run locally / Pages setup](PORTAL.md) · [Portal source](docs/index.html)
+
+A browser-based, dependency-free security learning console, not an official vendor product. Includes:
+
+- 11 learning tracks connected to the original 24-week roadmap and local completion tracking.
+- Four animated, control-responsive exposure scenarios for AWS, Azure, GCP and Kubernetes.
+- Ten synthetic assets with provider/domain/search filters and JSON export.
+- Separate Prisma Enterprise, Prisma Compute and Cortex Cloud workflow tracks, six diagnostic drills and a simplified query workbench (not real RQL/XQL).
+- PCI DSS/CIS evidence tracker, ten scored interview questions, incident research, local notes and downloadable progress.
+- Source radar with selected references reviewed on 10 December 2026 and on-demand public upstream tool release checks.
+
+Read the [CNAPP field guide](docs/07-cnapp-workflows.md). The original provider playbooks and labs remain intact. All simulation data is fictional; no vendor tenant or cloud API is connected. Pages must be activated in repository settings if it is not already enabled.
+
 ## Start here
 
 1. Read the [24-week roadmap](ROADMAP.md).
@@ -63,4 +78,4 @@ Use only owned or explicitly authorized environments and follow provider policie
 
 ## Status
 
-Initial curriculum release. The offline analyzer, fixtures, playbooks and report templates are included. Live cloud labs require your own authorized environment and are not pre-deployed or independently validated here. Contributions should cite primary sources, distinguish facts from hypotheses and include verification and cleanup instructions.
+Interactive academy release (10 December 2026). The offline analyzer, fixtures, playbooks and report templates are included. Live cloud labs require your own authorized environment and are not pre-deployed or independently validated here. Contributions should cite primary sources, distinguish facts from hypotheses and include verification and cleanup instructions.
