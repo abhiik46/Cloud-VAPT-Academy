@@ -1,0 +1,1967 @@
+{
+  "nodes": [
+    {
+      "id": "p:AWS",
+      "label": "AWS",
+      "type": "provider"
+    },
+    {
+      "id": "p:Azure",
+      "label": "Azure",
+      "type": "provider"
+    },
+    {
+      "id": "p:GCP",
+      "label": "GCP",
+      "type": "provider"
+    },
+    {
+      "id": "p:Kubernetes",
+      "label": "Kubernetes",
+      "type": "provider"
+    },
+    {
+      "id": "p:DevSecOps",
+      "label": "DevSecOps",
+      "type": "provider"
+    },
+    {
+      "id": "p:Application",
+      "label": "Application",
+      "type": "provider"
+    },
+    {
+      "id": "p:AI",
+      "label": "AI",
+      "type": "provider"
+    },
+    {
+      "id": "s:AWS / IAM",
+      "label": "IAM",
+      "type": "service"
+    },
+    {
+      "id": "s:AWS / Organizations",
+      "label": "Organizations",
+      "type": "service"
+    },
+    {
+      "id": "s:AWS / EC2",
+      "label": "EC2",
+      "type": "service"
+    },
+    {
+      "id": "s:AWS / S3",
+      "label": "S3",
+      "type": "service"
+    },
+    {
+      "id": "s:AWS / RDS",
+      "label": "RDS",
+      "type": "service"
+    },
+    {
+      "id": "s:AWS / Lambda",
+      "label": "Lambda",
+      "type": "service"
+    },
+    {
+      "id": "s:AWS / KMS",
+      "label": "KMS",
+      "type": "service"
+    },
+    {
+      "id": "s:AWS / EKS",
+      "label": "EKS",
+      "type": "service"
+    },
+    {
+      "id": "s:AWS / CloudTrail",
+      "label": "CloudTrail",
+      "type": "service"
+    },
+    {
+      "id": "s:Azure / Entra ID",
+      "label": "Entra ID",
+      "type": "service"
+    },
+    {
+      "id": "s:Azure / Entra Apps",
+      "label": "Entra Apps",
+      "type": "service"
+    },
+    {
+      "id": "s:Azure / RBAC",
+      "label": "RBAC",
+      "type": "service"
+    },
+    {
+      "id": "s:Azure / Virtual Machines",
+      "label": "Virtual Machines",
+      "type": "service"
+    },
+    {
+      "id": "s:Azure / Storage",
+      "label": "Storage",
+      "type": "service"
+    },
+    {
+      "id": "s:Azure / Key Vault",
+      "label": "Key Vault",
+      "type": "service"
+    },
+    {
+      "id": "s:Azure / SQL Database",
+      "label": "SQL Database",
+      "type": "service"
+    },
+    {
+      "id": "s:Azure / App Service",
+      "label": "App Service",
+      "type": "service"
+    },
+    {
+      "id": "s:Azure / AKS",
+      "label": "AKS",
+      "type": "service"
+    },
+    {
+      "id": "s:Azure / Activity Log",
+      "label": "Activity Log",
+      "type": "service"
+    },
+    {
+      "id": "s:GCP / IAM",
+      "label": "IAM",
+      "type": "service"
+    },
+    {
+      "id": "s:GCP / Service Accounts",
+      "label": "Service Accounts",
+      "type": "service"
+    },
+    {
+      "id": "s:GCP / PAB",
+      "label": "PAB",
+      "type": "service"
+    },
+    {
+      "id": "s:GCP / Compute Engine",
+      "label": "Compute Engine",
+      "type": "service"
+    },
+    {
+      "id": "s:GCP / Cloud Storage",
+      "label": "Cloud Storage",
+      "type": "service"
+    },
+    {
+      "id": "s:GCP / Cloud Run",
+      "label": "Cloud Run",
+      "type": "service"
+    },
+    {
+      "id": "s:GCP / Cloud SQL",
+      "label": "Cloud SQL",
+      "type": "service"
+    },
+    {
+      "id": "s:GCP / GKE",
+      "label": "GKE",
+      "type": "service"
+    },
+    {
+      "id": "s:GCP / Cloud Audit Logs",
+      "label": "Cloud Audit Logs",
+      "type": "service"
+    },
+    {
+      "id": "s:Kubernetes / API RBAC",
+      "label": "API RBAC",
+      "type": "service"
+    },
+    {
+      "id": "s:Kubernetes / Pod Security",
+      "label": "Pod Security",
+      "type": "service"
+    },
+    {
+      "id": "s:Kubernetes / NetworkPolicy",
+      "label": "NetworkPolicy",
+      "type": "service"
+    },
+    {
+      "id": "s:Kubernetes / Registry",
+      "label": "Registry",
+      "type": "service"
+    },
+    {
+      "id": "s:DevSecOps / GitHub Actions",
+      "label": "GitHub Actions",
+      "type": "service"
+    },
+    {
+      "id": "s:DevSecOps / Terraform",
+      "label": "Terraform",
+      "type": "service"
+    },
+    {
+      "id": "s:DevSecOps / Secrets",
+      "label": "Secrets",
+      "type": "service"
+    },
+    {
+      "id": "s:Application / API",
+      "label": "API",
+      "type": "service"
+    },
+    {
+      "id": "s:AI / Model endpoint",
+      "label": "Model endpoint",
+      "type": "service"
+    },
+    {
+      "id": "s:AI / Model billing",
+      "label": "Model billing",
+      "type": "service"
+    },
+    {
+      "id": "d:Identity",
+      "label": "Identity",
+      "type": "domain"
+    },
+    {
+      "id": "d:Governance",
+      "label": "Governance",
+      "type": "domain"
+    },
+    {
+      "id": "d:Network",
+      "label": "Network",
+      "type": "domain"
+    },
+    {
+      "id": "d:Data",
+      "label": "Data",
+      "type": "domain"
+    },
+    {
+      "id": "d:Telemetry",
+      "label": "Telemetry",
+      "type": "domain"
+    },
+    {
+      "id": "d:Workload",
+      "label": "Workload",
+      "type": "domain"
+    },
+    {
+      "id": "d:Supply chain",
+      "label": "Supply chain",
+      "type": "domain"
+    },
+    {
+      "id": "d:Application",
+      "label": "Application",
+      "type": "domain"
+    },
+    {
+      "id": "CV-001",
+      "label": "Persistent workload access key",
+      "type": "condition"
+    },
+    {
+      "id": "CV-002",
+      "label": "Excessive role policy",
+      "type": "condition"
+    },
+    {
+      "id": "CV-003",
+      "label": "Missing organizational guardrail",
+      "type": "condition"
+    },
+    {
+      "id": "CV-004",
+      "label": "Unnecessary public administrative ingress",
+      "type": "condition"
+    },
+    {
+      "id": "CV-005",
+      "label": "IMDSv1 permitted",
+      "type": "condition"
+    },
+    {
+      "id": "CV-006",
+      "label": "Public-access guardrails disabled",
+      "type": "condition"
+    },
+    {
+      "id": "CV-007",
+      "label": "Missing object access telemetry",
+      "type": "condition"
+    },
+    {
+      "id": "CV-008",
+      "label": "Public database configuration",
+      "type": "condition"
+    },
+    {
+      "id": "CV-009",
+      "label": "Excessive execution-role scope",
+      "type": "condition"
+    },
+    {
+      "id": "CV-010",
+      "label": "Key policy review gap",
+      "type": "condition"
+    },
+    {
+      "id": "CV-011",
+      "label": "Cluster API unrestricted by network policy",
+      "type": "condition"
+    },
+    {
+      "id": "CV-012",
+      "label": "Management trail coverage gap",
+      "type": "condition"
+    },
+    {
+      "id": "CV-013",
+      "label": "Legacy human account missing MFA",
+      "type": "condition"
+    },
+    {
+      "id": "CV-014",
+      "label": "App-only permission exceeds purpose",
+      "type": "condition"
+    },
+    {
+      "id": "CV-015",
+      "label": "Standing privileged assignment",
+      "type": "condition"
+    },
+    {
+      "id": "CV-016",
+      "label": "Internet-facing management port",
+      "type": "condition"
+    },
+    {
+      "id": "CV-017",
+      "label": "Anonymous blob access permitted",
+      "type": "condition"
+    },
+    {
+      "id": "CV-018",
+      "label": "Persistent shared-key access without governance",
+      "type": "condition"
+    },
+    {
+      "id": "CV-019",
+      "label": "Purge protection absent",
+      "type": "condition"
+    },
+    {
+      "id": "CV-020",
+      "label": "Unapproved public connectivity",
+      "type": "condition"
+    },
+    {
+      "id": "CV-021",
+      "label": "Persistent deployment credential",
+      "type": "condition"
+    },
+    {
+      "id": "CV-022",
+      "label": "Unreviewed workload permissions",
+      "type": "condition"
+    },
+    {
+      "id": "CV-023",
+      "label": "No central log export",
+      "type": "condition"
+    },
+    {
+      "id": "CV-024",
+      "label": "Default service account has broad basic role",
+      "type": "condition"
+    },
+    {
+      "id": "CV-025",
+      "label": "Unnecessary user-managed key",
+      "type": "condition"
+    },
+    {
+      "id": "CV-026",
+      "label": "Resource eligibility not established",
+      "type": "condition"
+    },
+    {
+      "id": "CV-027",
+      "label": "Public administrative firewall rule",
+      "type": "condition"
+    },
+    {
+      "id": "CV-028",
+      "label": "Public access prevention absent",
+      "type": "condition"
+    },
+    {
+      "id": "CV-029",
+      "label": "Unapproved unauthenticated service",
+      "type": "condition"
+    },
+    {
+      "id": "CV-030",
+      "label": "Unapproved public database path",
+      "type": "condition"
+    },
+    {
+      "id": "CV-031",
+      "label": "Workload identity coverage gap",
+      "type": "condition"
+    },
+    {
+      "id": "CV-032",
+      "label": "Data access audit coverage unverified",
+      "type": "condition"
+    },
+    {
+      "id": "CV-033",
+      "label": "Unreviewed broad cluster grants",
+      "type": "condition"
+    },
+    {
+      "id": "CV-034",
+      "label": "Privileged workload without approval",
+      "type": "condition"
+    },
+    {
+      "id": "CV-035",
+      "label": "Namespace isolation not enforced",
+      "type": "condition"
+    },
+    {
+      "id": "CV-036",
+      "label": "Mutable image reference without provenance",
+      "type": "condition"
+    },
+    {
+      "id": "CV-037",
+      "label": "Untrusted build and deployment share identity",
+      "type": "condition"
+    },
+    {
+      "id": "CV-038",
+      "label": "State protection not established",
+      "type": "condition"
+    },
+    {
+      "id": "CV-039",
+      "label": "Potential committed credential",
+      "type": "condition"
+    },
+    {
+      "id": "CV-040",
+      "label": "Tenant authorization unverified",
+      "type": "condition"
+    },
+    {
+      "id": "CV-041",
+      "label": "Unrestricted request volume",
+      "type": "condition"
+    },
+    {
+      "id": "CV-042",
+      "label": "Model invocation entitlement unreviewed",
+      "type": "condition"
+    },
+    {
+      "id": "CV-043",
+      "label": "Anomalous consumption monitoring absent",
+      "type": "condition"
+    },
+    {
+      "id": "e:CV-001",
+      "label": "Evidence CV-001",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-002",
+      "label": "Evidence CV-002",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-003",
+      "label": "Evidence CV-003",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-004",
+      "label": "Evidence CV-004",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-005",
+      "label": "Evidence CV-005",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-006",
+      "label": "Evidence CV-006",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-007",
+      "label": "Evidence CV-007",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-008",
+      "label": "Evidence CV-008",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-009",
+      "label": "Evidence CV-009",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-010",
+      "label": "Evidence CV-010",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-011",
+      "label": "Evidence CV-011",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-012",
+      "label": "Evidence CV-012",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-013",
+      "label": "Evidence CV-013",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-014",
+      "label": "Evidence CV-014",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-015",
+      "label": "Evidence CV-015",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-016",
+      "label": "Evidence CV-016",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-017",
+      "label": "Evidence CV-017",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-018",
+      "label": "Evidence CV-018",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-019",
+      "label": "Evidence CV-019",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-020",
+      "label": "Evidence CV-020",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-021",
+      "label": "Evidence CV-021",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-022",
+      "label": "Evidence CV-022",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-023",
+      "label": "Evidence CV-023",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-024",
+      "label": "Evidence CV-024",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-025",
+      "label": "Evidence CV-025",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-026",
+      "label": "Evidence CV-026",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-027",
+      "label": "Evidence CV-027",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-028",
+      "label": "Evidence CV-028",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-029",
+      "label": "Evidence CV-029",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-030",
+      "label": "Evidence CV-030",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-031",
+      "label": "Evidence CV-031",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-032",
+      "label": "Evidence CV-032",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-033",
+      "label": "Evidence CV-033",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-034",
+      "label": "Evidence CV-034",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-035",
+      "label": "Evidence CV-035",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-036",
+      "label": "Evidence CV-036",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-037",
+      "label": "Evidence CV-037",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-038",
+      "label": "Evidence CV-038",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-039",
+      "label": "Evidence CV-039",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-040",
+      "label": "Evidence CV-040",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-041",
+      "label": "Evidence CV-041",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-042",
+      "label": "Evidence CV-042",
+      "type": "evidence"
+    },
+    {
+      "id": "e:CV-043",
+      "label": "Evidence CV-043",
+      "type": "evidence"
+    },
+    {
+      "id": "m:CV-001",
+      "label": "Control CV-001",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-002",
+      "label": "Control CV-002",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-003",
+      "label": "Control CV-003",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-004",
+      "label": "Control CV-004",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-005",
+      "label": "Control CV-005",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-006",
+      "label": "Control CV-006",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-007",
+      "label": "Control CV-007",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-008",
+      "label": "Control CV-008",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-009",
+      "label": "Control CV-009",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-010",
+      "label": "Control CV-010",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-011",
+      "label": "Control CV-011",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-012",
+      "label": "Control CV-012",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-013",
+      "label": "Control CV-013",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-014",
+      "label": "Control CV-014",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-015",
+      "label": "Control CV-015",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-016",
+      "label": "Control CV-016",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-017",
+      "label": "Control CV-017",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-018",
+      "label": "Control CV-018",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-019",
+      "label": "Control CV-019",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-020",
+      "label": "Control CV-020",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-021",
+      "label": "Control CV-021",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-022",
+      "label": "Control CV-022",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-023",
+      "label": "Control CV-023",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-024",
+      "label": "Control CV-024",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-025",
+      "label": "Control CV-025",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-026",
+      "label": "Control CV-026",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-027",
+      "label": "Control CV-027",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-028",
+      "label": "Control CV-028",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-029",
+      "label": "Control CV-029",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-030",
+      "label": "Control CV-030",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-031",
+      "label": "Control CV-031",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-032",
+      "label": "Control CV-032",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-033",
+      "label": "Control CV-033",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-034",
+      "label": "Control CV-034",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-035",
+      "label": "Control CV-035",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-036",
+      "label": "Control CV-036",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-037",
+      "label": "Control CV-037",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-038",
+      "label": "Control CV-038",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-039",
+      "label": "Control CV-039",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-040",
+      "label": "Control CV-040",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-041",
+      "label": "Control CV-041",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-042",
+      "label": "Control CV-042",
+      "type": "mitigation"
+    },
+    {
+      "id": "m:CV-043",
+      "label": "Control CV-043",
+      "type": "mitigation"
+    }
+  ],
+  "edges": [
+    {
+      "from": "p:AWS",
+      "to": "s:AWS / IAM",
+      "relation": "contains"
+    },
+    {
+      "from": "p:AWS",
+      "to": "s:AWS / Organizations",
+      "relation": "contains"
+    },
+    {
+      "from": "p:AWS",
+      "to": "s:AWS / EC2",
+      "relation": "contains"
+    },
+    {
+      "from": "p:AWS",
+      "to": "s:AWS / S3",
+      "relation": "contains"
+    },
+    {
+      "from": "p:AWS",
+      "to": "s:AWS / RDS",
+      "relation": "contains"
+    },
+    {
+      "from": "p:AWS",
+      "to": "s:AWS / Lambda",
+      "relation": "contains"
+    },
+    {
+      "from": "p:AWS",
+      "to": "s:AWS / KMS",
+      "relation": "contains"
+    },
+    {
+      "from": "p:AWS",
+      "to": "s:AWS / EKS",
+      "relation": "contains"
+    },
+    {
+      "from": "p:AWS",
+      "to": "s:AWS / CloudTrail",
+      "relation": "contains"
+    },
+    {
+      "from": "p:Azure",
+      "to": "s:Azure / Entra ID",
+      "relation": "contains"
+    },
+    {
+      "from": "p:Azure",
+      "to": "s:Azure / Entra Apps",
+      "relation": "contains"
+    },
+    {
+      "from": "p:Azure",
+      "to": "s:Azure / RBAC",
+      "relation": "contains"
+    },
+    {
+      "from": "p:Azure",
+      "to": "s:Azure / Virtual Machines",
+      "relation": "contains"
+    },
+    {
+      "from": "p:Azure",
+      "to": "s:Azure / Storage",
+      "relation": "contains"
+    },
+    {
+      "from": "p:Azure",
+      "to": "s:Azure / Key Vault",
+      "relation": "contains"
+    },
+    {
+      "from": "p:Azure",
+      "to": "s:Azure / SQL Database",
+      "relation": "contains"
+    },
+    {
+      "from": "p:Azure",
+      "to": "s:Azure / App Service",
+      "relation": "contains"
+    },
+    {
+      "from": "p:Azure",
+      "to": "s:Azure / AKS",
+      "relation": "contains"
+    },
+    {
+      "from": "p:Azure",
+      "to": "s:Azure / Activity Log",
+      "relation": "contains"
+    },
+    {
+      "from": "p:GCP",
+      "to": "s:GCP / IAM",
+      "relation": "contains"
+    },
+    {
+      "from": "p:GCP",
+      "to": "s:GCP / Service Accounts",
+      "relation": "contains"
+    },
+    {
+      "from": "p:GCP",
+      "to": "s:GCP / PAB",
+      "relation": "contains"
+    },
+    {
+      "from": "p:GCP",
+      "to": "s:GCP / Compute Engine",
+      "relation": "contains"
+    },
+    {
+      "from": "p:GCP",
+      "to": "s:GCP / Cloud Storage",
+      "relation": "contains"
+    },
+    {
+      "from": "p:GCP",
+      "to": "s:GCP / Cloud Run",
+      "relation": "contains"
+    },
+    {
+      "from": "p:GCP",
+      "to": "s:GCP / Cloud SQL",
+      "relation": "contains"
+    },
+    {
+      "from": "p:GCP",
+      "to": "s:GCP / GKE",
+      "relation": "contains"
+    },
+    {
+      "from": "p:GCP",
+      "to": "s:GCP / Cloud Audit Logs",
+      "relation": "contains"
+    },
+    {
+      "from": "p:Kubernetes",
+      "to": "s:Kubernetes / API RBAC",
+      "relation": "contains"
+    },
+    {
+      "from": "p:Kubernetes",
+      "to": "s:Kubernetes / Pod Security",
+      "relation": "contains"
+    },
+    {
+      "from": "p:Kubernetes",
+      "to": "s:Kubernetes / NetworkPolicy",
+      "relation": "contains"
+    },
+    {
+      "from": "p:Kubernetes",
+      "to": "s:Kubernetes / Registry",
+      "relation": "contains"
+    },
+    {
+      "from": "p:DevSecOps",
+      "to": "s:DevSecOps / GitHub Actions",
+      "relation": "contains"
+    },
+    {
+      "from": "p:DevSecOps",
+      "to": "s:DevSecOps / Terraform",
+      "relation": "contains"
+    },
+    {
+      "from": "p:DevSecOps",
+      "to": "s:DevSecOps / Secrets",
+      "relation": "contains"
+    },
+    {
+      "from": "p:Application",
+      "to": "s:Application / API",
+      "relation": "contains"
+    },
+    {
+      "from": "p:AI",
+      "to": "s:AI / Model endpoint",
+      "relation": "contains"
+    },
+    {
+      "from": "p:AI",
+      "to": "s:AI / Model billing",
+      "relation": "contains"
+    },
+    {
+      "from": "s:AWS / IAM",
+      "to": "CV-001",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-001",
+      "to": "d:Identity",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-001",
+      "to": "e:CV-001",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-001",
+      "to": "m:CV-001",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:AWS / IAM",
+      "to": "CV-002",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-002",
+      "to": "d:Identity",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-002",
+      "to": "e:CV-002",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-002",
+      "to": "m:CV-002",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:AWS / Organizations",
+      "to": "CV-003",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-003",
+      "to": "d:Governance",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-003",
+      "to": "e:CV-003",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-003",
+      "to": "m:CV-003",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:AWS / EC2",
+      "to": "CV-004",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-004",
+      "to": "d:Network",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-004",
+      "to": "e:CV-004",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-004",
+      "to": "m:CV-004",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:AWS / EC2",
+      "to": "CV-005",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-005",
+      "to": "d:Identity",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-005",
+      "to": "e:CV-005",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-005",
+      "to": "m:CV-005",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:AWS / S3",
+      "to": "CV-006",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-006",
+      "to": "d:Data",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-006",
+      "to": "e:CV-006",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-006",
+      "to": "m:CV-006",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:AWS / S3",
+      "to": "CV-007",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-007",
+      "to": "d:Telemetry",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-007",
+      "to": "e:CV-007",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-007",
+      "to": "m:CV-007",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:AWS / RDS",
+      "to": "CV-008",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-008",
+      "to": "d:Network",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-008",
+      "to": "e:CV-008",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-008",
+      "to": "m:CV-008",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:AWS / Lambda",
+      "to": "CV-009",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-009",
+      "to": "d:Identity",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-009",
+      "to": "e:CV-009",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-009",
+      "to": "m:CV-009",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:AWS / KMS",
+      "to": "CV-010",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-010",
+      "to": "d:Data",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-010",
+      "to": "e:CV-010",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-010",
+      "to": "m:CV-010",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:AWS / EKS",
+      "to": "CV-011",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-011",
+      "to": "d:Workload",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-011",
+      "to": "e:CV-011",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-011",
+      "to": "m:CV-011",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:AWS / CloudTrail",
+      "to": "CV-012",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-012",
+      "to": "d:Telemetry",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-012",
+      "to": "e:CV-012",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-012",
+      "to": "m:CV-012",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Azure / Entra ID",
+      "to": "CV-013",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-013",
+      "to": "d:Identity",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-013",
+      "to": "e:CV-013",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-013",
+      "to": "m:CV-013",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Azure / Entra Apps",
+      "to": "CV-014",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-014",
+      "to": "d:Identity",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-014",
+      "to": "e:CV-014",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-014",
+      "to": "m:CV-014",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Azure / RBAC",
+      "to": "CV-015",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-015",
+      "to": "d:Identity",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-015",
+      "to": "e:CV-015",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-015",
+      "to": "m:CV-015",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Azure / Virtual Machines",
+      "to": "CV-016",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-016",
+      "to": "d:Network",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-016",
+      "to": "e:CV-016",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-016",
+      "to": "m:CV-016",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Azure / Storage",
+      "to": "CV-017",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-017",
+      "to": "d:Data",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-017",
+      "to": "e:CV-017",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-017",
+      "to": "m:CV-017",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Azure / Storage",
+      "to": "CV-018",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-018",
+      "to": "d:Data",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-018",
+      "to": "e:CV-018",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-018",
+      "to": "m:CV-018",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Azure / Key Vault",
+      "to": "CV-019",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-019",
+      "to": "d:Data",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-019",
+      "to": "e:CV-019",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-019",
+      "to": "m:CV-019",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Azure / SQL Database",
+      "to": "CV-020",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-020",
+      "to": "d:Network",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-020",
+      "to": "e:CV-020",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-020",
+      "to": "m:CV-020",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Azure / App Service",
+      "to": "CV-021",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-021",
+      "to": "d:Identity",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-021",
+      "to": "e:CV-021",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-021",
+      "to": "m:CV-021",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Azure / AKS",
+      "to": "CV-022",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-022",
+      "to": "d:Workload",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-022",
+      "to": "e:CV-022",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-022",
+      "to": "m:CV-022",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Azure / Activity Log",
+      "to": "CV-023",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-023",
+      "to": "d:Telemetry",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-023",
+      "to": "e:CV-023",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-023",
+      "to": "m:CV-023",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:GCP / IAM",
+      "to": "CV-024",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-024",
+      "to": "d:Identity",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-024",
+      "to": "e:CV-024",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-024",
+      "to": "m:CV-024",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:GCP / Service Accounts",
+      "to": "CV-025",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-025",
+      "to": "d:Identity",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-025",
+      "to": "e:CV-025",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-025",
+      "to": "m:CV-025",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:GCP / PAB",
+      "to": "CV-026",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-026",
+      "to": "d:Governance",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-026",
+      "to": "e:CV-026",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-026",
+      "to": "m:CV-026",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:GCP / Compute Engine",
+      "to": "CV-027",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-027",
+      "to": "d:Network",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-027",
+      "to": "e:CV-027",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-027",
+      "to": "m:CV-027",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:GCP / Cloud Storage",
+      "to": "CV-028",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-028",
+      "to": "d:Data",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-028",
+      "to": "e:CV-028",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-028",
+      "to": "m:CV-028",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:GCP / Cloud Run",
+      "to": "CV-029",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-029",
+      "to": "d:Identity",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-029",
+      "to": "e:CV-029",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-029",
+      "to": "m:CV-029",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:GCP / Cloud SQL",
+      "to": "CV-030",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-030",
+      "to": "d:Network",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-030",
+      "to": "e:CV-030",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-030",
+      "to": "m:CV-030",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:GCP / GKE",
+      "to": "CV-031",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-031",
+      "to": "d:Workload",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-031",
+      "to": "e:CV-031",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-031",
+      "to": "m:CV-031",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:GCP / Cloud Audit Logs",
+      "to": "CV-032",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-032",
+      "to": "d:Telemetry",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-032",
+      "to": "e:CV-032",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-032",
+      "to": "m:CV-032",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Kubernetes / API RBAC",
+      "to": "CV-033",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-033",
+      "to": "d:Identity",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-033",
+      "to": "e:CV-033",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-033",
+      "to": "m:CV-033",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Kubernetes / Pod Security",
+      "to": "CV-034",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-034",
+      "to": "d:Workload",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-034",
+      "to": "e:CV-034",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-034",
+      "to": "m:CV-034",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Kubernetes / NetworkPolicy",
+      "to": "CV-035",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-035",
+      "to": "d:Network",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-035",
+      "to": "e:CV-035",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-035",
+      "to": "m:CV-035",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Kubernetes / Registry",
+      "to": "CV-036",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-036",
+      "to": "d:Supply chain",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-036",
+      "to": "e:CV-036",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-036",
+      "to": "m:CV-036",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:DevSecOps / GitHub Actions",
+      "to": "CV-037",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-037",
+      "to": "d:Supply chain",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-037",
+      "to": "e:CV-037",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-037",
+      "to": "m:CV-037",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:DevSecOps / Terraform",
+      "to": "CV-038",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-038",
+      "to": "d:Data",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-038",
+      "to": "e:CV-038",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-038",
+      "to": "m:CV-038",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:DevSecOps / Secrets",
+      "to": "CV-039",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-039",
+      "to": "d:Identity",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-039",
+      "to": "e:CV-039",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-039",
+      "to": "m:CV-039",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Application / API",
+      "to": "CV-040",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-040",
+      "to": "d:Application",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-040",
+      "to": "e:CV-040",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-040",
+      "to": "m:CV-040",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:Application / API",
+      "to": "CV-041",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-041",
+      "to": "d:Application",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-041",
+      "to": "e:CV-041",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-041",
+      "to": "m:CV-041",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:AI / Model endpoint",
+      "to": "CV-042",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-042",
+      "to": "d:Identity",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-042",
+      "to": "e:CV-042",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-042",
+      "to": "m:CV-042",
+      "relation": "mitigated by"
+    },
+    {
+      "from": "s:AI / Model billing",
+      "to": "CV-043",
+      "relation": "review condition"
+    },
+    {
+      "from": "CV-043",
+      "to": "d:Telemetry",
+      "relation": "classified as"
+    },
+    {
+      "from": "CV-043",
+      "to": "e:CV-043",
+      "relation": "requires evidence"
+    },
+    {
+      "from": "CV-043",
+      "to": "m:CV-043",
+      "relation": "mitigated by"
+    }
+  ],
+  "scope": "Defensive knowledge graph: service → condition → evidence, control and domain. Edges are review relationships, not executable attack paths or verified exposure."
+}
