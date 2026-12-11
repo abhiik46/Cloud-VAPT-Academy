@@ -4,6 +4,22 @@
 
 ![Scope](https://img.shields.io/badge/Scope-AWS%20%7C%20Azure%20%7C%20GCP-blue) ![Pace](https://img.shields.io/badge/Curriculum-24%20weeks-green) ![Labs](https://img.shields.io/badge/Labs-Offline%20first-orange)
 
+## Industrial research studio — V4
+
+[Open the research studio (GitHub Pages, if enabled)](https://abhiik46.github.io/Cloud-VAPT-Academy/research-studio.html) · [Industrial research index](industrial/README.md) · [Quality and freshness workflows](https://github.com/abhiik46/Cloud-VAPT-Academy/actions)
+
+| Library | Coverage |
+|---|---|
+| [Vulnerability encyclopedia](industrial/ENCYCLOPEDIA.md) | 43 source-linked control observations, 38 service groups |
+| [Service assessment workbook](industrial/LABS.md) | 43 offline fixtures with weak, fixed and missing-evidence states |
+| [Knowledge graph](industrial/graph.json) | 182 nodes, 210 typed evidence and mitigation relationships |
+| [CVE research](industrial/CVE-LIBRARY.md) | 20 advisory records, vendor applicability and NVD references |
+| [Incident research](industrial/INCIDENTS.md) | 12 documented incidents/campaigns, facts and unknowns |
+| [RQL/XQL practice](industrial/README.md#query-interpreter) | Independent parser, filtering, grouping, projection, sorting and limits |
+| [Validation and freshness](industrial/README.md#automated-freshness) | Dataset checks, daily link/KEV/CVE feed audit, browser test workflow |
+
+All labs use synthetic fixtures. The graph is a defensive knowledge model, not a list of verified attack paths. No licensed tenant or real cloud assessment has been executed. See actual workflow runs for CI results. Course text requires editorial updates; automated checks surface review needs.
+
 ## Research handbook — 11 December 2026
 
 The technical curriculum now includes a [source-linked research handbook](research/README.md) and a separate [evidence decision lab](docs/decision-lab.html) ([Pages version, when enabled](https://abhiik46.github.io/Cloud-VAPT-Academy/decision-lab.html)). This is the recommended next step after the foundation chapters.
