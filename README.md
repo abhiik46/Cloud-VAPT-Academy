@@ -4,7 +4,21 @@
 
 ![Scope](https://img.shields.io/badge/Scope-AWS%20%7C%20Azure%20%7C%20GCP-blue) ![Pace](https://img.shields.io/badge/Curriculum-24%20weeks-green) ![Labs](https://img.shields.io/badge/Labs-Offline%20first-orange)
 
-## Interactive academy — new
+## Research handbook — 11 December 2026
+
+The technical curriculum now includes a [source-linked research handbook](research/README.md) and a separate [evidence decision lab](docs/decision-lab.html) ([Pages version, when enabled](https://abhiik46.github.io/Cloud-VAPT-Academy/decision-lab.html)). This is the recommended next step after the foundation chapters.
+
+| Research chapter | Key investigation |
+|---|---|
+| [AWS authorization](research/01-aws-authorization.md) | Role versus role-session grants, SCP/RCP, boundary semantics, evidence and CloudTrail limitations |
+| [Entra and GCP identity](research/02-entra-gcp-identity.md) | API grants vs Azure RBAC, workload Conditional Access, inherited permissions, PAB |
+| [CNAPP investigations](research/03-cnapp-investigation.md) | Connector acceptance, Prisma constituent policies, native Cortex dataset names and XQL example, WAAS rollout |
+| [Cloud incident research](research/04-incident-research.md) | Midnight Blizzard, UNC5537 and 2026 LLMjacking; facts versus unknowns |
+| [Worked assessment case file](research/05-assessment-casefile.md) | Evidence IDs, severity reasoning, false conclusions, ownership and retest |
+
+Eight evidence-driven exercises plus a restricted AWS policy decision model are included. Synthetic data and assumptions are explicit. Source review is not vendor certification or live-lab execution. 
+
+## Interactive academy
 
 **[Open the learning portal (GitHub Pages, once enabled)](https://abhiik46.github.io/Cloud-VAPT-Academy/)** · [Run locally / Pages setup](PORTAL.md) · [Portal source](docs/index.html)
 
