@@ -1,0 +1,16 @@
+const assert=require("node:assert/strict");
+const Q=require("../docs/query-engine.js");
+require("../docs/research-data.js");
+const D=globalThis.AcademyData;
+const rows=D.queryData;
+assert.equal(Q.execute("RQL","config from cloud.resource",rows).length,D.controls.length);
+assert.ok(Q.execute("RQL","config from cloud.resource where cloud.type = 'aws' AND public = true",rows).every(r=>r["cloud.type"]==="aws"&&r.public));
+assert.ok(Q.execute("RQL","config from cloud.resource where (cloud.type = 'azure' OR cloud.type = 'gcp') AND severity = 'High'",rows).every(r=>["azure","gcp"].includes(r["cloud.type"])&&r.severity==="High"));
+assert.equal(Q.execute("XQL","dataset = asset_inventory | limit 2",rows).length,2);
+assert.deepEqual(Object.keys(Q.execute("XQL","dataset = asset_inventory | fields name, cloud | limit 1",rows)[0]),["name","cloud"]);
+assert.equal(Q.execute("XQL","dataset = findings | comp count() as total",rows)[0].total,D.controls.length);
+assert.equal(Q.execute("XQL","dataset = findings | comp count() as total by cloud",rows).reduce((a,r)=>a+r.total,0),D.controls.length);
+assert.ok(Q.execute("XQL","dataset = ciem_permissions_with_last_access | filter last_access_time != null",rows).every(r=>r.last_access_time!==null));
+assert.ok(Q.execute("XQL","dataset = asset_inventory | filter cloud in ('aws','azure')",rows).every(r=>["aws","azure"].includes(r.cloud)));
+for(const q of ["dataset = nonexistent","dataset = asset_inventory | limit 0","dataset = asset_inventory | filter invalid = true","dataset = asset_inventory | fields invalid","dataset = asset_inventory | filter name = 'x' garbage"])assert.throws(()=>Q.execute("XQL",q,rows));
+console.log("14 query assertions passed");
