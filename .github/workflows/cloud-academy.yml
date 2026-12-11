@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   quality:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -18,13 +18,15 @@ jobs:
         run: |
           python3 industrial/check.py
           python3 industrial/validate.py
+          python3 industrial/local-integration.py
           node industrial/query-test.js
       - name: Install browser test dependencies
         run: |
-          python3 -m pip install --user playwright==1.51.0
-          python3 -m playwright install --with-deps chromium firefox
+          python3 -m venv .browser-venv
+          .browser-venv/bin/python -m pip install playwright==1.51.0
+          .browser-venv/bin/python -m playwright install --with-deps chromium firefox
       - name: Browser interactions
-        run: python3 industrial/browser-test.py
+        run: .browser-venv/bin/python industrial/browser-test.py
   freshness:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
