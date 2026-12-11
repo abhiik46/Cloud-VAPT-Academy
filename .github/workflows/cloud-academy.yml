@@ -1,0 +1,42 @@
+name: Cloud academy quality and freshness
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * *'
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Validate fixtures and datasets
+        run: |
+          python3 industrial/check.py
+          python3 industrial/validate.py
+          node industrial/query-test.js
+      - name: Install browser test dependencies
+        run: |
+          python3 -m pip install --user playwright==1.51.0
+          python3 -m playwright install --with-deps chromium firefox
+      - name: Browser interactions
+        run: python3 industrial/browser-test.py
+  freshness:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Audit primary links and advisory feeds
+        run: python3 industrial/freshness.py
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cloud-research-freshness
+          path: reports/freshness.json
+          if-no-files-found: warn
