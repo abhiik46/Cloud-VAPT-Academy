@@ -13,12 +13,12 @@
 | [Vulnerability encyclopedia](industrial/ENCYCLOPEDIA.md) | 43 source-linked control observations, 38 service groups |
 | [Service assessment workbook](industrial/LABS.md) | 43 offline fixtures with weak, fixed and missing-evidence states |
 | [Knowledge graph](industrial/graph.json) | 182 nodes, 210 typed evidence and mitigation relationships |
-| [CVE research](industrial/CVE-LIBRARY.md) | 20 advisory records, vendor applicability and NVD references |
+| [CVE research](industrial/CVE-LIBRARY.md) | 30 advisory records, vendor applicability and NVD references |
 | [Incident research](industrial/INCIDENTS.md) | 12 documented incidents/campaigns, facts and unknowns |
 | [RQL/XQL practice](industrial/README.md#query-interpreter) | Independent parser, filtering, grouping, projection, sorting and limits |
 | [Validation and freshness](industrial/README.md#automated-freshness) | Dataset checks, daily link/KEV/CVE feed audit, browser test workflow |
 
-All labs use synthetic fixtures. The graph is a defensive knowledge model, not a list of verified attack paths. No licensed tenant or real cloud assessment has been executed. See actual workflow runs for CI results. Course text requires editorial updates; automated checks surface review needs.
+A [localhost integration lab](industrial/LOCAL-INTEGRATION.md) also passed nine real HTTP/audit checks. All labs use synthetic fixtures. The graph is a defensive knowledge model, not a list of verified attack paths. No licensed tenant or real cloud assessment has been executed. See actual workflow runs for CI results. Course text requires editorial updates; automated checks surface review needs.
 
 ## Research handbook — 11 December 2026
 
