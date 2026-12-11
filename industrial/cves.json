@@ -1,0 +1,222 @@
+[
+  {
+    "id": "CVE-2025-1974",
+    "component": "ingress-nginx",
+    "summary": "Admission controller security issue",
+    "source": "https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/",
+    "assessment": "Inventory controller and admission component; use the official advisory and migrate from retired ingress-nginx.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-1974",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2025-1097",
+    "component": "ingress-nginx",
+    "summary": "Ingress configuration injection",
+    "source": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/",
+    "assessment": "Check actual controller package, advisory applicability and migration plan.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-1097",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2025-1098",
+    "component": "ingress-nginx",
+    "summary": "Ingress configuration injection",
+    "source": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/",
+    "assessment": "Review controller inventory and authoritative affected versions.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-1098",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2025-24514",
+    "component": "ingress-nginx",
+    "summary": "Ingress authentication configuration issue",
+    "source": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/",
+    "assessment": "Verify vendor remediation and controller migration.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-24514",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2025-24513",
+    "component": "ingress-nginx",
+    "summary": "Authentication secret file path traversal",
+    "source": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/",
+    "assessment": "Compare controller version with security notice.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-24513",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2026-4342",
+    "component": "ingress-nginx",
+    "summary": "Comment-based configuration injection",
+    "source": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/",
+    "assessment": "Review remaining deployments; prioritize migration to a supported controller.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-4342",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2026-3864",
+    "component": "CSI NFS driver",
+    "summary": "Path traversal with unintended directory deletion impact",
+    "source": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/",
+    "assessment": "Verify driver version, storage owner and upstream remediation.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-3864",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2024-3744",
+    "component": "Azure File CSI driver",
+    "summary": "Service account token disclosure in logs",
+    "source": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/",
+    "assessment": "Review driver versions and approved log access; follow vendor response for potentially affected credentials.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2024-3744",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2024-9042",
+    "component": "Kubernetes Windows nodes",
+    "summary": "Command injection in node log query API",
+    "source": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/",
+    "assessment": "Identify affected Windows nodes and compare distribution fixes.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2024-9042",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2024-5321",
+    "component": "Kubernetes Windows nodes",
+    "summary": "Incorrect container log permissions",
+    "source": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/",
+    "assessment": "Review patched node builds and authorized log permissions.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2024-5321",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2023-2727",
+    "component": "Kubernetes",
+    "summary": "Admission policy bypass",
+    "source": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/",
+    "assessment": "Check API server version and applicable admission policy configuration.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-2727",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2021-25741",
+    "component": "Kubernetes",
+    "summary": "Host filesystem access issue",
+    "source": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/",
+    "assessment": "Confirm node versions and supported distribution patches.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2021-25741",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2023-5044",
+    "component": "ingress-nginx",
+    "summary": "Permanent redirect annotation code injection",
+    "source": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/",
+    "assessment": "Inventory controller versions and migrate unsupported deployments.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-5044",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2022-4886",
+    "component": "ingress-nginx",
+    "summary": "Path sanitization bypass",
+    "source": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/",
+    "assessment": "Use upstream advisory for affected component and remediation.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2022-4886",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2024-21626",
+    "component": "runc",
+    "summary": "Container isolation failure",
+    "source": "https://github.com/advisories/GHSA-xr7r-f8xq-vfvv",
+    "assessment": "Match node runtime package build, not just application image; AWS backports may retain upstream version number.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2024-21626",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2025-31133",
+    "component": "runc",
+    "summary": "Container isolation vulnerability",
+    "source": "https://docs.cloud.google.com/support/bulletins",
+    "assessment": "Check managed-service bulletin versus customer node responsibility.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-31133",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2025-52565",
+    "component": "runc",
+    "summary": "Container isolation vulnerability",
+    "source": "https://docs.cloud.google.com/support/bulletins",
+    "assessment": "Verify runtime distribution advisory and deployed node version.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-52565",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2025-52881",
+    "component": "runc",
+    "summary": "Container isolation vulnerability",
+    "source": "https://docs.cloud.google.com/support/bulletins",
+    "assessment": "Verify platform remediation and upgrade customer-managed runtimes.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-52881",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2022-0185",
+    "component": "Linux kernel",
+    "summary": "Kernel privilege/isolation issue",
+    "source": "https://docs.cloud.google.com/kubernetes-engine/security-bulletins",
+    "assessment": "Confirm actual node OS/kernel build and provider fixed release.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2022-0185",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  },
+  {
+    "id": "CVE-2024-4323",
+    "component": "Fluent Bit",
+    "summary": "Memory safety vulnerability",
+    "source": "https://docs.cloud.google.com/support/bulletins",
+    "assessment": "Identify agent and managed-service versions; apply applicable vendor fixes.",
+    "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2024-4323",
+    "reviewed": "2026-12-11",
+    "kev": "not checked; refresh feed",
+    "affected": "Use distribution/vendor advisory; no universal version inferred"
+  }
+]
