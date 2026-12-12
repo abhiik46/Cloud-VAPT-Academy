@@ -105,6 +105,14 @@ From the repository root with Python 3 installed:
 python3 labs/analyze_inventory.py labs/fixtures/inventory.json
 ```
 
+Compare with a second export to see which flags still have supporting evidence.
+
+```bash
+python3 labs/analyze_inventory.py labs/fixtures/inventory.json --compare labs/fixtures/retest.json
+```
+
+[Lab 01](labs/01-offline-assessment.md) explains the six original flags, one missing asset and a new audit issue. Add `--json` to either command for structured output.
+
 The script reads synthetic local inventory and flags review conditions. It performs no network calls and does not evaluate actual provider permissions. Complete the exercise before proceeding to live, authorized read-only assessment.
 
 ## How to verify a change

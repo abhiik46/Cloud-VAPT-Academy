@@ -15,6 +15,8 @@ Primary evidence: Microsoft's January 19, 2024 disclosure and January 25 respond
 The defensive insight is that human-account security does not exhaust application identity risk. Changing a human password alone may not remediate unrelated application grants. Investigate both and coordinate containment across the affected identity and resource planes. Relevant ATT&CK concepts include cloud valid accounts and permission changes; map only where the underlying behavior is established.
 
 ### Synthetic analyst exercise
+
+Use [Lab 03](../labs/03-incident-investigation.md) for the full timeline, service principal mapping and six correlation tests.
 Audit fixture:
 - a legacy identity has no enforced MFA;
 - an approved app has a newly recorded permission assignment;

@@ -48,6 +48,8 @@ At 12:30 the dashboard shows 80 findings instead of 110. A service owner claims 
 
 The 30 disappearing alerts account for 12 verified changes and 18 unresolved checks. Carry both counts into the review. The 18 unverified results in this later snapshot and the 18 missing IDs at 12:00 are independent counts. Only an ID-level join could show overlap.
 
+Practice the same decision with [two local inventory exports](../labs/01-offline-assessment.md). Reconcile a missing asset, a missing field and a newly flagged control before reporting how many fixes the team can claim.
+
 ## 2. Prisma Enterprise: why attack-path alerts may be absent
 
 The official attack-path documentation describes default policies backed by component rules. Some rely on CIEM subscription. Check severity auto-enable settings, policy status, constituent rule status, and alert rule scope. Under Governance, filter by attack-path policy and its component rule label; inspect whether the necessary policies are enabled. Open the evidence in the alert overview and graph view. [P1]
