@@ -53,8 +53,8 @@ These are offline, deterministic assessment drills. No internet targets, live cr
 1. Find `CV-006` in [catalog.json](catalog.json). Inspect `publicBlock` in weak and fixed fixture: `false` vs `true`.
 2. Record evidence needed: Account/bucket block public access and applicable policy; intended public purpose.
 3. Propose: Enable appropriate public access prevention and narrow grants.
-4. Compare fixture state; explain business dependency and missing evidence. Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps.
-5. Submit a finding using [template](../templates/finding.md); source: [guidance](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html).
+4. Compare organization/account/bucket controls and the intended consumer. A missing bucket-local block is not proof of public access if a stricter applicable control is already effective. For the retest, require a policy review plus denial of anonymous read against a synthetic object; confirm the designated private reader still works. Preserve separate proof of access-point scope when applicable.
+5. Submit a finding using [template](../templates/finding.md); source: [provider guidance](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html).
 
 ## LAB-007 — AWS / S3
 **Objective:** Missing object access telemetry.
@@ -62,8 +62,8 @@ These are offline, deterministic assessment drills. No internet targets, live cr
 1. Find `CV-007` in [catalog.json](catalog.json). Inspect `dataEvents` in weak and fixed fixture: `false` vs `true`.
 2. Record evidence needed: Trail data event selectors, bucket scope, retention and protected delivery.
 3. Propose: Enable appropriate data events and verify benign fixture event.
-4. Compare fixture state; explain business dependency and missing evidence. Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps.
-5. Submit a finding using [template](../templates/finding.md); source: [guidance](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/best-practices-security.html).
+4. Record an approved test object's bucket/key, UTC timestamp, and synthetic reader. After scoping the data-event selector, look for the new GetObject record in the configured destination, with matching bucket, principal and time. A missing historical event remains indeterminate; enabling the selector does not reconstruct old reads.
+5. Submit a finding using [template](../templates/finding.md); source: [provider guidance](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html).
 
 ## LAB-008 — AWS / RDS
 **Objective:** Public database configuration.
@@ -134,8 +134,8 @@ These are offline, deterministic assessment drills. No internet targets, live cr
 1. Find `CV-015` in [catalog.json](catalog.json). Inspect `standingAdmin` in weak and fixed fixture: `true` vs `false`.
 2. Record evidence needed: Role assignment scope, eligibility and activation record.
 3. Propose: Use time-limited approved privilege where suitable.
-4. Compare fixture state; explain business dependency and missing evidence. Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps.
-5. Submit a finding using [template](../templates/finding.md); source: [guidance](https://learn.microsoft.com/en-us/security/benchmark/azure/).
+4. For a standard administrator, compare effective direct and inherited assignments before and after migrating to an eligible role. Require evidence of activation controls, a performed approved activation, expiry, and an audit record. Preserve documented emergency access separately; eligibility alone does not establish that an inherited standing grant disappeared.
+5. Submit a finding using [template](../templates/finding.md); source: [provider guidance](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure).
 
 ## LAB-016 — Azure / Virtual Machines
 **Objective:** Internet-facing management port.
@@ -251,8 +251,8 @@ These are offline, deterministic assessment drills. No internet targets, live cr
 1. Find `CV-028` in [catalog.json](catalog.json). Inspect `publicBlock` in weak and fixed fixture: `false` vs `true`.
 2. Record evidence needed: Bucket and inherited organization setting; grants and intended public purpose.
 3. Propose: Apply appropriate public access prevention.
-4. Compare fixture state; explain business dependency and missing evidence. Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps.
-5. Submit a finding using [template](../templates/finding.md); source: [guidance](https://docs.cloud.google.com/docs/security/security-best-practices-catalog/secure-enterprise-foundations).
+4. Record whether prevention is locally enforced or inherited, then evaluate allUsers/allAuthenticatedUsers grants separately. Retest with an anonymous read of a synthetic object and an approved identity read. Inspect signed-URL ownership and expiry separately: prevention is not proof that a previously issued signed URL is unusable.
+5. Submit a finding using [template](../templates/finding.md); source: [provider guidance](https://cloud.google.com/storage/docs/public-access-prevention).
 
 ## LAB-029 — GCP / Cloud Run
 **Objective:** Unapproved unauthenticated service.
@@ -305,8 +305,8 @@ These are offline, deterministic assessment drills. No internet targets, live cr
 1. Find `CV-034` in [catalog.json](catalog.json). Inspect `privileged` in weak and fixed fixture: `true` vs `false`.
 2. Record evidence needed: Pod security context, admission policy and documented exemption.
 3. Propose: Remove unnecessary privileges or isolate approved exception.
-4. Compare fixture state; explain business dependency and missing evidence. Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps.
-5. Submit a finding using [template](../templates/finding.md); source: [guidance](https://kubernetes.io/docs/concepts/security/security-checklist/).
+4. Record the namespace's enforce, warn and audit labels, the selected policy level/version, and applicable exemptions. Retest in the synthetic fixture: approved deployment remains permitted, unapproved privileged pod creation is rejected in enforce mode. A warning is not a denial, and enforcing on future admission is not evidence that existing pods were removed.
+5. Submit a finding using [template](../templates/finding.md); source: [provider guidance](https://kubernetes.io/docs/concepts/security/pod-security-admission/).
 
 ## LAB-035 — Kubernetes / NetworkPolicy
 **Objective:** Namespace isolation not enforced.
