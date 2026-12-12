@@ -1,4 +1,4 @@
-# CNAPP resident engineer: investigation, not dashboard operation
+# How a CNAPP engineer verifies coverage and closes findings
 
 Reviewed 2026-12-11. Prisma Enterprise, Compute and Cortex Cloud are distinct tracks; navigation and available features depend on edition, release, licensing and configuration.
 
@@ -33,6 +33,20 @@ Create a source register per account/region/service: expected asset count from p
 | Retest | Fixed synthetic asset observed and alert state explained | If stale, check timestamps and policy reevaluation |
 
 No customer environment was used to validate this table. Define time thresholds with the client based on documented ingestion cadence and business requirements.
+
+### Work the denominator before accepting the connector
+
+At 12:00 UTC the provider export contains 100 active, in-scope resource IDs. The connector returns 87 rows. Three are duplicate observations, two belong to deleted assets outside the snapshot and 82 match distinct active IDs. **Inventory coverage is 82/100.** Preserve the five excluded rows with their reasons.
+
+At 12:30 the dashboard shows 80 findings instead of 110. A service owner claims 30 fixes. Check these three joins before accepting the number.
+
+| Compare by stable resource and policy ID | Result in this fixture | Ticket decision |
+|---|---|---|
+| Fresh, in-scope observation after the change with the same policy enabled | 12 assets now meet the control | Close the 12 with an owner-approved functional check |
+| Resource absent after connector scope changed | 10 assets have no new observations | Reopen collection and keep the last risk state |
+| Policy excluded in the new snapshot | 8 assets were skipped | Review the exception and expiry with the policy owner |
+
+The 30 disappearing alerts account for 12 verified changes and 18 unresolved checks. Carry both counts into the review. The 18 unverified results in this later snapshot and the 18 missing IDs at 12:00 are independent counts. Only an ID-level join could show overlap.
 
 ## 2. Prisma Enterprise: why attack-path alerts may be absent
 
@@ -87,8 +101,11 @@ Example 10,000-asset implementation: reconcile accounts and workloads first, pil
 Report coverage, observation freshness, verified risk, unresolved owner and SLA age independently. Separate accepted risk from false positive; require expiry and accountable approval. Retest after the applicable collection cycle and record whether the asset disappeared, control changed, policy was disabled, or risk actually resolved.
 
 ## References
-- P1 [Prisma attack path policies](https://docs.prismacloud.io/en/enterprise-edition/content-collections/governance/attack-path-policies)
-- P2 [Prisma application queries](https://docs.prismacloud.io/en/enterprise-edition/content-collections/search-and-investigate/application-queries/application-queries)
-- P3 [Compute WAAS deployment, v31](https://docs.prismacloud.io/en/compute-edition/31/admin-guide/waas/deploy_waas)
-- C1 [Cortex identity XQL investigations, published 16 June 2026](https://docs-cortex.paloaltonetworks.com/r/Cortex-CLOUD/Cortex-Cloud-Posture-Management-Documentation/Perform-advanced-Identity-Security-investigations-using-XQL?contentId=5nafsWYoJf67ZqrgQ8sJkw)
+
+P1–P3 link to the versioned documentation source. The Compute example uses edition 31.
+
+- P1 [Prisma attack path policies](https://github.com/hlxsites/prisma-cloud-docs/blob/7b50d6a8cf1e3caa64406a81cc06f95a97eee063/docs/en/enterprise-edition/content-collections/governance/attack-path-policies.adoc)
+- P2 [Prisma application queries](https://github.com/hlxsites/prisma-cloud-docs/blob/7b50d6a8cf1e3caa64406a81cc06f95a97eee063/docs/en/enterprise-edition/content-collections/search-and-investigate/application-queries/application-queries.adoc)
+- P3 [Compute WAAS deployment, v31](https://github.com/hlxsites/prisma-cloud-docs/blob/7b50d6a8cf1e3caa64406a81cc06f95a97eee063/docs/en/compute-edition/31/admin-guide/waas/deploy-waas/deploy-waas.adoc)
+- C1 [Cortex identity XQL investigations, published 16 June 2026](https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/cortex-cloud-identity-security/perform-advanced-identity-security-investigations-using-xql)
 - C2 [Start an XQL query API](https://docs-cortex.paloaltonetworks.com/r/Cortex-Cloud-Platform-APIs/Start-an-XQL-query?contentId=4dQH4yEOBrmNYQVI4OKeew)

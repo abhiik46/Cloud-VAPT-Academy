@@ -13,11 +13,11 @@
       "field": "persistentKey",
       "weak": true,
       "expected": false,
-      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A key can remain usable after a workload moves. An empty last-used field leaves infrequent batch jobs unresolved.",
+      "retest": "Match the workload's next scheduled run to the role session in its audit trail. Confirm the old key ID is inactive and the job completed across a full job cycle."
     },
     {
       "id": "CV-002",
@@ -30,11 +30,11 @@
       "field": "broadRole",
       "weak": true,
       "expected": false,
-      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A wildcard in a role policy expands the grant that survives other applicable policy limits. Impact depends on the exact session, resource grant and requested action.",
+      "retest": "Compare the old and revised statements for two named fixture resources. Record the policy decision for the required read and the out-of-scope read, including boundary, resource policy and deny context."
     },
     {
       "id": "CV-003",
@@ -47,11 +47,11 @@
       "field": "guardrail",
       "weak": false,
       "expected": true,
-      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+      "source": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A missing SCP at one organizational unit matters only if inheritance and the account's membership leave the intended guardrail absent. SCPs limit permissions already granted.",
+      "retest": "Trace the account through its parent units to the root. Record the effective SCP set, check a representative restricted action in the pilot account and verify the platform's approved maintenance operation still works."
     },
     {
       "id": "CV-004",
@@ -64,11 +64,11 @@
       "field": "publicAdmin",
       "weak": true,
       "expected": false,
-      "source": "https://docs.aws.amazon.com/security/",
+      "source": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A management rule covering the internet exposes a listener only where addressing, routing and host controls permit the path. One public load balancer does not establish a public host management path.",
+      "retest": "Compare effective rules on the instance interfaces for IPv4 and IPv6. Trace the modeled path from an unapproved source, then verify the approved administrative path with the owner."
     },
     {
       "id": "CV-005",
@@ -81,11 +81,11 @@
       "field": "imdsV2Required",
       "weak": false,
       "expected": true,
-      "source": "https://docs.aws.amazon.com/security/",
+      "source": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "With the metadata endpoint enabled and tokens optional, older clients can still use IMDSv1. A launch-template change can leave existing instances in that state.",
+      "retest": "Inventory running instance IDs and effective HttpEndpoint and HttpTokens values after rollout. Check application health and metadata compatibility through normal workload telemetry."
     },
     {
       "id": "CV-006",
@@ -98,11 +98,11 @@
       "field": "publicBlock",
       "weak": false,
       "expected": true,
-      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A disabled Block Public Access switch leaves room for a public grant. Effective restrictions at other scopes and the actual bucket or access-point policy determine whether that grant works.",
+      "retest": "Record effective settings and policy status for the bucket and each in-scope access point. Verify the intended private application can still read its fixture object. Compare organization, account and bucket controls. Record anonymous denial and the designated reader’s success against the same disposable object."
     },
     {
       "id": "CV-007",
@@ -115,11 +115,11 @@
       "field": "dataEvents",
       "weak": false,
       "expected": true,
-      "source": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/best-practices-security.html",
+      "source": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A trail collecting management events can leave individual reads of restricted objects unobservable. A selector for a neighboring prefix provides no coverage for this one.",
+      "retest": "Match a canary read's bucket, key prefix and time to a delivered GetObject data event. Keep the selector revision and delivery timestamp with the ticket. Include the principal and UTC timestamp. Earlier uncollected reads remain unresolved."
     },
     {
       "id": "CV-008",
@@ -132,11 +132,11 @@
       "field": "publicDb",
       "weak": true,
       "expected": false,
-      "source": "https://docs.aws.amazon.com/security/",
+      "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A publicly accessible DB instance can resolve to a public address. Subnet routing, security groups and DB authentication still govern the route and the login.",
+      "retest": "Record the instance endpoint, public setting and associated security groups after the change. Verify the application resolves the intended endpoint and completes its normal health query."
     },
     {
       "id": "CV-009",
@@ -149,11 +149,11 @@
       "field": "broadRole",
       "weak": true,
       "expected": false,
-      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "Functions sharing one execution role inherit grants intended for other functions. An invocation policy determines who may call the function and answers a separate question.",
+      "retest": "Identify every function still attached to the role. Run an approved fixture job under the narrowed role and match its resource access and successful completion to the execution timestamp."
     },
     {
       "id": "CV-010",
@@ -166,28 +166,28 @@
       "field": "keyReview",
       "weak": false,
       "expected": true,
-      "source": "https://docs.aws.amazon.com/security/",
+      "source": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A reviewer who inspects identity policies alone can miss users authorized through the key policy or a grant. Broad administration also affects who can change authorization later.",
+      "retest": "For the named key and region, reconcile administrators, permitted users and active grants. Have the owner verify an approved fixture operation and archive the reviewed policy revision."
     },
     {
       "id": "CV-011",
       "provider": "AWS",
       "service": "EKS",
       "domain": "Workload",
-      "title": "Cluster API unrestricted by network policy",
+      "title": "Unrestricted public cluster API endpoint",
       "evidence": "Endpoint configuration, public CIDRs and RBAC; public does not imply anonymous",
       "remediation": "Restrict authorized API sources; maintain approved admin path",
       "field": "apiRestricted",
       "weak": false,
       "expected": true,
-      "source": "https://docs.aws.amazon.com/security/",
+      "source": "https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "Public endpoint CIDRs determine who can reach the cluster API over its public interface. Kubernetes authorization still governs API operations.",
+      "retest": "Check the EKS endpoint flags and public CIDR list on the specific cluster. Verify a node remains Ready and an authorized operator retains access through the intended network path."
     },
     {
       "id": "CV-012",
@@ -200,11 +200,11 @@
       "field": "multiRegionTrail",
       "weak": false,
       "expected": true,
-      "source": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/best-practices-security.html",
+      "source": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "An organization-level trail can exist while one account, region or event category is missing from the central destination.",
+      "retest": "Pick a member account and region absent from the original sample. Correlate a known management operation with its delivered event ID and check the destination's retention."
     },
     {
       "id": "CV-013",
@@ -217,11 +217,11 @@
       "field": "mfa",
       "weak": false,
       "expected": true,
-      "source": "https://learn.microsoft.com/en-us/entra/architecture/security-operations-applications",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-reporting",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "An enrolled MFA method alone says little about the authentication requirement that applied to a particular sign-in. Policy exclusions can leave an account outside the intended coverage.",
+      "retest": "Review a new in-scope sign-in's policy result and authentication details, including previously satisfied claims. Record any emergency-access exception, owner and monitoring evidence separately."
     },
     {
       "id": "CV-014",
@@ -234,11 +234,11 @@
       "field": "broadAppGrant",
       "weak": true,
       "expected": false,
-      "source": "https://learn.microsoft.com/en-us/entra/architecture/security-operations-applications",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "An application role can authorize unattended API access even when the enterprise application has no Azure subscription role. Delegated consent has a different user context.",
+      "retest": "Compare service-principal object ID, resource service principal and app-role ID before and after approval. Verify the application's required API operation using a newly acquired token."
     },
     {
       "id": "CV-015",
@@ -251,11 +251,11 @@
       "field": "standingAdmin",
       "weak": true,
       "expected": false,
-      "source": "https://learn.microsoft.com/en-us/security/benchmark/azure/",
+      "source": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A permanent active Owner assignment leaves administration available between change windows. Another assignment inherited from above the subscription may preserve that access.",
+      "retest": "Check direct and inherited active assignments at the target scope. Record eligible role activation, expiry and a subsequent authorization review after the activation ends. Keep the activation audit event and review documented emergency access separately."
     },
     {
       "id": "CV-016",
@@ -268,11 +268,11 @@
       "field": "publicAdmin",
       "weak": true,
       "expected": false,
-      "source": "https://learn.microsoft.com/en-us/security/benchmark/azure/",
+      "source": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-group-how-it-works",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "An inbound allow at the subnet is only one part of an Azure VM's effective management path. NIC rules, address translation and the guest firewall can change the result.",
+      "retest": "Review effective rules for the VM NIC and trace the approved bastion or private route. Capture the expected management session and verify the broad public allow has been removed."
     },
     {
       "id": "CV-017",
@@ -285,11 +285,11 @@
       "field": "anonymousBlob",
       "weak": true,
       "expected": false,
-      "source": "https://learn.microsoft.com/en-us/security/benchmark/azure/",
+      "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-configure",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "Account-level permission for anonymous access allows containers to opt in. Blob-level public access can expose a known object even when anonymous container listing is unavailable.",
+      "retest": "Record the account setting and individual container access levels. Compare an anonymous and an approved identity-based read of the same disposable blob and retain their status codes."
     },
     {
       "id": "CV-018",
@@ -302,11 +302,11 @@
       "field": "sharedKeyGoverned",
       "weak": false,
       "expected": true,
-      "source": "https://learn.microsoft.com/en-us/security/benchmark/azure/",
+      "source": "https://learn.microsoft.com/en-us/azure/storage/common/shared-key-authorization-prevent",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "Disabling Shared Key can interrupt clients using account keys or account/service SAS. A user delegation SAS uses a different authorization mechanism.",
+      "retest": "Classify the application's SAS issuer or authentication method before rollout. Verify normal Entra or user delegation access to a fixture blob and the effective AllowSharedKeyAccess setting."
     },
     {
       "id": "CV-019",
@@ -319,11 +319,11 @@
       "field": "purgeProtection",
       "weak": false,
       "expected": true,
-      "source": "https://learn.microsoft.com/en-us/security/benchmark/azure/",
+      "source": "https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "Soft delete provides a recovery window. Without purge protection an authorized purge can end that window early.",
+      "retest": "Inspect enablePurgeProtection and the configured retention period on the correct vault. Record the recovery owner and procedure from a tabletop review without deleting or purging an item."
     },
     {
       "id": "CV-020",
@@ -336,11 +336,11 @@
       "field": "publicDb",
       "weak": true,
       "expected": false,
-      "source": "https://learn.microsoft.com/en-us/security/benchmark/azure/",
+      "source": "https://learn.microsoft.com/en-us/azure/azure-sql/database/connectivity-settings",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A private endpoint can coexist with public connectivity on the same logical SQL server. An application resolving private DNS proves only its own route.",
+      "retest": "Check public-network access and server firewall settings alongside the private endpoint. From the approved app network verify DNS resolution and completion of a normal application DB operation."
     },
     {
       "id": "CV-021",
@@ -353,11 +353,11 @@
       "field": "persistentKey",
       "weak": true,
       "expected": false,
-      "source": "https://learn.microsoft.com/en-us/security/benchmark/azure/",
+      "source": "https://learn.microsoft.com/en-us/azure/app-service/configure-basic-auth-disable",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A release pipeline can use federation while a second FTP or SCM basic-auth publishing path stays enabled for the same application.",
+      "retest": "Inspect both publishing credential policies for the target app or slot. Confirm the regular release uses its approved identity and the expected deployment reaches that same slot."
     },
     {
       "id": "CV-022",
@@ -370,11 +370,11 @@
       "field": "rbacReviewed",
       "weak": false,
       "expected": true,
-      "source": "https://learn.microsoft.com/en-us/security/benchmark/azure/",
+      "source": "https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A pod's ability to call an Azure service and its ability to read Kubernetes resources depend on separate grants. A namespace review alone leaves the cloud assignment unresolved.",
+      "retest": "Match the pod's service account and federated subject to the Entra identity and Azure scope. Review Kubernetes role bindings separately and verify the workload's normal fixture operation."
     },
     {
       "id": "CV-023",
@@ -387,11 +387,11 @@
       "field": "centralLogs",
       "weak": false,
       "expected": true,
-      "source": "https://learn.microsoft.com/en-us/security/benchmark/azure/",
+      "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "The subscription Activity Log records control-plane changes. A missing central export shortens or fragments investigations across subscriptions even while recent local entries remain visible.",
+      "retest": "Match an approved management change by subscription, correlation ID and time at the source and central destination. Verify category selection and destination retention."
     },
     {
       "id": "CV-024",
@@ -404,11 +404,11 @@
       "field": "broadRole",
       "weak": true,
       "expected": false,
-      "source": "https://docs.cloud.google.com/docs/security/security-best-practices-catalog/secure-enterprise-foundations",
+      "source": "https://docs.cloud.google.com/iam/docs/best-practices-service-accounts",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A default service account with Editor can affect resources unrelated to its workload. A project-level policy export alone can miss inherited grants.",
+      "retest": "Resolve the runtime identity on each affected workload. Compare inherited and direct grants after replacing Editor, then verify the scheduled workload completes under its assigned identity."
     },
     {
       "id": "CV-025",
@@ -421,11 +421,11 @@
       "field": "persistentKey",
       "weak": true,
       "expected": false,
-      "source": "https://docs.cloud.google.com/docs/security/security-best-practices-catalog/secure-enterprise-foundations",
+      "source": "https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A downloaded user-managed key has a lifecycle separate from the VM or build job that first used it. Disabling a workload alone leaves that credential in inventory.",
+      "retest": "Confirm the replacement federated or attached identity completes one normal run. Record the obsolete key ID and its disabled or deleted state without exporting key material."
     },
     {
       "id": "CV-026",
@@ -441,8 +441,8 @@
       "source": "https://docs.cloud.google.com/iam/docs/principal-access-boundary-policies",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A principal access boundary limits resource eligibility for covered permissions. An eligible resource still requires an applicable allow and remains subject to deny policies.",
+      "retest": "Match the principal set, bindings, supported permission and resource hierarchy. Compare one eligible and one ineligible fixture resource while holding the allow grant constant."
     },
     {
       "id": "CV-027",
@@ -455,11 +455,11 @@
       "field": "publicAdmin",
       "weak": true,
       "expected": false,
-      "source": "https://docs.cloud.google.com/docs/security/security-best-practices-catalog/secure-enterprise-foundations",
+      "source": "https://docs.cloud.google.com/firewall/docs/firewalls",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A wide source range applies only to matching targets. Rule priority, firewall policies and external addressing can change which VM interfaces admit management traffic.",
+      "retest": "Review effective rules for the named interface, including its target tags or service account. Trace the approved management source and confirm no applicable rule still admits the broad range."
     },
     {
       "id": "CV-028",
@@ -472,11 +472,11 @@
       "field": "publicBlock",
       "weak": false,
       "expected": true,
-      "source": "https://docs.cloud.google.com/docs/security/security-best-practices-catalog/secure-enterprise-foundations",
+      "source": "https://docs.cloud.google.com/storage/docs/public-access-prevention",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "Public access prevention can override existing public grants. Those grants can become relevant again if enforcement is later removed. Signed URLs follow separate authorization rules.",
+      "retest": "Resolve effective inherited enforcement on the bucket. Inventory residual public principals and ACLs where applicable, and confirm the required named reader retains its intended fixture access. Compare an anonymous read with an approved identity read of the same synthetic object. Check signed URL ownership and expiry independently."
     },
     {
       "id": "CV-029",
@@ -484,16 +484,16 @@
       "service": "Cloud Run",
       "domain": "Identity",
       "title": "Unapproved unauthenticated service",
-      "evidence": "Invoker policy, ingress, app authentication and intended exposure",
+      "evidence": "Service ingress, invoker IAM check, effective invoker grants and intended caller",
       "remediation": "Require authorized invoker or approved compensating authentication",
       "field": "unauthApproved",
       "weak": false,
       "expected": true,
-      "source": "https://docs.cloud.google.com/run/docs/securing/security",
+      "source": "https://docs.cloud.google.com/run/docs/securing/managing-access",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "An absent allUsers binding does not prove the service requires Cloud Run IAM. The invoker check can be disabled and ingress can independently restrict reachability.",
+      "retest": "Record the service's invoker-check setting, effective invoker policy and ingress. Verify a normal invocation by the approved caller and the expected unauthenticated result on the intended route."
     },
     {
       "id": "CV-030",
@@ -506,11 +506,11 @@
       "field": "publicDb",
       "weak": true,
       "expected": false,
-      "source": "https://docs.cloud.google.com/docs/security/security-best-practices-catalog/secure-enterprise-foundations",
+      "source": "https://docs.cloud.google.com/sql/docs/postgres/authorize-networks",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A public Cloud SQL IP with authorized networks admits eligible network clients for direct connections. Database authentication and connector-based paths need a separate review.",
+      "retest": "Record public IP and authorized ranges on the actual instance, identify the application's direct or connector path, and verify an ordinary DB operation following the network change."
     },
     {
       "id": "CV-031",
@@ -523,11 +523,11 @@
       "field": "workloadIdentity",
       "weak": false,
       "expected": true,
-      "source": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/security-overview",
+      "source": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/workload-identity",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "Enabling workload identity at the GKE cluster does not demonstrate that each Standard node pool and Kubernetes service account uses its intended cloud identity.",
+      "retest": "Check the scheduled pod's node pool and service account, then reconcile the IAM principal or impersonation binding. Verify the fixture job acts as the expected identity in its resource audit record."
     },
     {
       "id": "CV-032",
@@ -535,16 +535,16 @@
       "service": "Cloud Audit Logs",
       "domain": "Telemetry",
       "title": "Data access audit coverage unverified",
-      "evidence": "Audit policy, service categories, sinks and retention",
+      "evidence": "Cloud Storage DATA_READ configuration, inherited audit settings, exemptions, log routing and retention",
       "remediation": "Enable required audit categories and verify benign events",
       "field": "dataEvents",
       "weak": false,
       "expected": true,
-      "source": "https://docs.cloud.google.com/docs/security/security-best-practices-catalog/secure-enterprise-foundations",
+      "source": "https://docs.cloud.google.com/storage/docs/audit-logging",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "Cloud Storage object reads require suitable Data Access coverage. Public grants, principal exemptions and routing can each leave gaps in a central search.",
+      "retest": "For an authenticated private test object, match the owner's read to a DATA_READ event and its sink destination. Document any exempt principals and separately account for public-object access."
     },
     {
       "id": "CV-033",
@@ -557,11 +557,11 @@
       "field": "rbacReviewed",
       "weak": false,
       "expected": true,
-      "source": "https://kubernetes.io/docs/concepts/security/security-checklist/",
+      "source": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A ClusterRole bound by RoleBinding has namespace scope for namespaced resources. A ClusterRoleBinding can extend the same grant across the cluster.",
+      "retest": "Compare subjects, binding kind, verbs and resources. Have the platform owner review the authorization result for the workload's required action and the same action outside its namespace."
     },
     {
       "id": "CV-034",
@@ -574,11 +574,11 @@
       "field": "privileged",
       "weak": true,
       "expected": false,
-      "source": "https://kubernetes.io/docs/concepts/security/security-checklist/",
+      "source": "https://kubernetes.io/docs/concepts/security/pod-security-admission/",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A privileged pod can run despite a namespace carrying a warn or audit label. Enforce mode and exemptions determine admission for future pods.",
+      "retest": "Review namespace mode, version and exemptions. Compare the admission decision for a representative spec with the running pod inventory, including pods created before the label changed. Record the enforce, audit and warn labels. Compare admission of an approved fixture with rejection of an unapproved privileged pod under the enforced policy."
     },
     {
       "id": "CV-035",
@@ -591,11 +591,11 @@
       "field": "networkEnforced",
       "weak": false,
       "expected": true,
-      "source": "https://kubernetes.io/docs/concepts/security/security-checklist/",
+      "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "Creating a NetworkPolicy resource alone cannot isolate pods. The network plugin must enforce policy and source egress plus destination ingress must both allow the intended connection.",
+      "retest": "Review namespace and pod selectors in both directions. Compare the application's approved dependency and an excluded peer against the connectivity matrix after rollout, including DNS."
     },
     {
       "id": "CV-036",
@@ -608,11 +608,11 @@
       "field": "verifiedArtifact",
       "weak": false,
       "expected": true,
-      "source": "https://slsa.dev/",
+      "source": "https://kubernetes.io/docs/concepts/containers/images/",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A mutable tag can resolve to different images on different nodes or at different deployments. A digest establishes identity while provenance binds it to a trusted build.",
+      "retest": "Compare the deployed imageID with the approved artifact, accounting for platform-specific manifests in a multi-architecture image. Verify provenance against the expected builder for that digest."
     },
     {
       "id": "CV-037",
@@ -625,11 +625,11 @@
       "field": "runnerIsolated",
       "weak": false,
       "expected": true,
-      "source": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+      "source": "https://docs.github.com/en/actions/concepts/security/openid-connect",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "Giving a general build job the same cloud identity as production deployment extends release authority to a larger set of workflow runs.",
+      "retest": "Compare the deployment job's OIDC audience and subject with the provider trust policy. Verify one approved release and confirm the build job has no matching deployment grant."
     },
     {
       "id": "CV-038",
@@ -642,11 +642,11 @@
       "field": "stateProtected",
       "weak": false,
       "expected": true,
-      "source": "https://slsa.dev/",
+      "source": "https://developer.hashicorp.com/terraform/language/state/sensitive-data",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "Sensitive output masking affects display. State snapshots and historical backend versions can still contain the value.",
+      "retest": "Review backend read access, encryption and retention for current and historical state. Use an empty test workspace to verify access boundaries without opening production state."
     },
     {
       "id": "CV-039",
@@ -659,11 +659,11 @@
       "field": "secretReviewed",
       "weak": false,
       "expected": true,
-      "source": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+      "source": "https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A secret-scanning alert identifies a candidate credential. Removing the text from the latest commit leaves credential validity and historical copies unresolved.",
+      "retest": "Record the issuer-side rotation or revocation event and dependent workload health. Review the exposure window using redacted identifiers and close the alert with its disposition."
     },
     {
       "id": "CV-040",
@@ -676,11 +676,11 @@
       "field": "tenantIsolation",
       "weak": false,
       "expected": true,
-      "source": "https://owasp.org/API-Security/",
+      "source": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A caller may authenticate correctly while receiving another tenant's record if the application omits object-level authorization.",
+      "retest": "Run the included localhost integration exercise. Compare the owner read, cross-tenant denial and missing-object response, then check that the audit contains status and omits record contents."
     },
     {
       "id": "CV-041",
@@ -693,11 +693,11 @@
       "field": "rateLimit",
       "weak": false,
       "expected": true,
-      "source": "https://owasp.org/API-Security/",
+      "source": "https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "A per-request rate limit may leave a costly batch operation effectively unbounded. Select a unit the service owner can relate to spend or capacity.",
+      "retest": "Using a stubbed downstream dependency and a small synthetic quota, compare the last permitted unit and first rejected unit. Verify ordinary use recovers at reset and no paid operation ran."
     },
     {
       "id": "CV-042",
@@ -710,11 +710,11 @@
       "field": "invokerReviewed",
       "weak": false,
       "expected": true,
-      "source": "https://cloud.google.com/security/resources/ai-risk-and-resilience-2026",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "Permission to invoke one approved model may also cover other models or inference profiles depending on the grant's resource scope.",
+      "retest": "Compare the exact inference actions and resources against the application's approved model or profile. Validate the policy decision for one required and one excluded resource and retain the scoped policy revision."
     },
     {
       "id": "CV-043",
@@ -727,11 +727,11 @@
       "field": "usageAlerts",
       "weak": false,
       "expected": true,
-      "source": "https://cloud.google.com/security/resources/ai-risk-and-resilience-2026",
+      "source": "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html",
       "reviewed": "2026-12-11",
       "classification": "configuration or control observation",
-      "impact": "Context dependent; verify scope, applicable controls and business impact.",
-      "retest": "Repeat the same scoped metadata check after approved change; validate intended functionality and document remaining evidence gaps."
+      "impact": "An anomaly notification can arrive after spend has accrued. Its threshold and delivery delay determine when the response owner learns about an unusual workload.",
+      "retest": "Replay a fictional usage spike and a planned batch job through the team's response procedure. Confirm the recipient, billing scope, escalation time and authority to constrain future consumption."
     }
   ]
 }

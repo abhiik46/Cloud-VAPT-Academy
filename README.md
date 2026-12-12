@@ -1,28 +1,44 @@
 # Cloud VAPT Academy
 
-> A practitioner-oriented, multi-cloud security assessment curriculum: fundamentals, evidence-led vulnerability validation, identity, workload security, threat-informed assessment and enterprise reporting.
+Investigate a cloud finding from the first inventory record through remediation and retest. The academy pairs a 24-week curriculum with an offline simulator for AWS, Azure, Google Cloud, Kubernetes and CNAPP workflows.
 
-![Scope](https://img.shields.io/badge/Scope-AWS%20%7C%20Azure%20%7C%20GCP-blue) ![Pace](https://img.shields.io/badge/Curriculum-24%20weeks-green) ![Labs](https://img.shields.io/badge/Labs-Offline%20first-orange)
+[Download the repository ZIP](https://github.com/abhiik46/Cloud-VAPT-Academy/archive/refs/heads/main.zip) · [Research handbook](research/README.md) · [GitHub Actions](https://github.com/abhiik46/Cloud-VAPT-Academy/actions/workflows/cloud-academy.yml)
 
-## Industrial research studio — V4
+## Run the academy
 
-[Open the research studio (GitHub Pages, if enabled)](https://abhiik46.github.io/Cloud-VAPT-Academy/research-studio.html) · [Industrial research index](industrial/README.md) · [Quality and freshness workflows](https://github.com/abhiik46/Cloud-VAPT-Academy/actions)
+Extract the ZIP and open `docs/index.html`. For a consistent browser origin and local progress tracking, run this from the extracted repository and visit [the local portal](http://127.0.0.1:8000/).
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+| Start with | Where to go | What to produce |
+|---|---|---|
+| An S3 read missing from the audit trail | **Evidence lab → case 9** | A decision with the two records that establish coverage |
+| An Azure Blob read attributed to the wrong caller | **Research studio → Query studio → Azure read investigation** | The exact row, response size and time boundary |
+| A Google Cloud project with a working log sink | **Evidence lab → case 11** | An explanation of the principal exemption and a retest |
+| A release with disagreeing load balancer checks | [AWS rollout exercise](docs/02-aws-assessment.md#release-gate-exercise-reachable-target-failed-health-check) | A release decision, rollback trigger and evidence for restarting |
+| A first assessment | [Foundations](docs/01-foundations.md) and [Lab 01](labs/01-offline-assessment.md) | A scoped inventory, three findings and one justified exception |
+
+The storage cases use fictional records. You can run them locally without cloud accounts. The [worked investigation](research/06-object-read-evidence.md) includes a native Azure Monitor query and a second query for the offline interpreter.
+
+## Research studio · V4
+
+[Research index and reproducible checks](industrial/README.md) · [Portal setup](PORTAL.md)
 
 | Library | Coverage |
 |---|---|
 | [Vulnerability encyclopedia](industrial/ENCYCLOPEDIA.md) | 43 source-linked control observations, 38 service groups |
-| [Service assessment workbook](industrial/LABS.md) | 43 offline fixtures with weak, fixed and missing-evidence states |
-| [Knowledge graph](industrial/graph.json) | 182 nodes, 210 typed evidence and mitigation relationships |
-| [CVE research](industrial/CVE-LIBRARY.md) | 30 advisory records, vendor applicability and NVD references |
-| [Incident research](industrial/INCIDENTS.md) | 12 documented incidents/campaigns, facts and unknowns |
+| [Service assessment workbook](industrial/LABS.md) | 43 editable JSON drills with weak, fixed, missing and wrong-type evidence |
+| [Knowledge graph](industrial/graph.json) | 182 nodes and 210 typed relationships, with a mobile view and JSON export |
+| [CVE research](industrial/CVE-LIBRARY.md) | 30 advisories with component scope, issuer records and NVD links |
+| [Incident research](industrial/INCIDENTS.md) | 12 documented incidents and campaigns, each with an analyst exercise |
 | [RQL/XQL practice](industrial/README.md#query-interpreter) | Independent parser, filtering, grouping, projection, sorting and limits |
 | [Validation and freshness](industrial/README.md#automated-freshness) | Dataset checks, daily link/KEV/CVE feed audit, browser test workflow |
 
-A [localhost integration lab](industrial/LOCAL-INTEGRATION.md) also passed nine real HTTP/audit checks. All labs use synthetic fixtures. The graph is a defensive knowledge model, not a list of verified attack paths. No licensed tenant or real cloud assessment has been executed. See actual workflow runs for CI results. Course text requires editorial updates; automated checks surface review needs.
+Run the [localhost authorization lab](industrial/LOCAL-INTEGRATION.md) to compare an owner read, a cross-tenant denial and a missing object. Nine HTTP and audit assertions check the supplied fixture.
 
-## Research handbook — 11 December 2026
-
-The technical curriculum now includes a [source-linked research handbook](research/README.md) and a separate [evidence decision lab](docs/decision-lab.html) ([Pages version, when enabled](https://abhiik46.github.io/Cloud-VAPT-Academy/decision-lab.html)). This is the recommended next step after the foundation chapters.
+## Research handbook
 
 | Research chapter | Key investigation |
 |---|---|
@@ -31,14 +47,11 @@ The technical curriculum now includes a [source-linked research handbook](resear
 | [CNAPP investigations](research/03-cnapp-investigation.md) | Connector acceptance, Prisma constituent policies, native Cortex dataset names and XQL example, WAAS rollout |
 | [Cloud incident research](research/04-incident-research.md) | Midnight Blizzard, UNC5537 and 2026 LLMjacking; facts versus unknowns |
 | [Worked assessment case file](research/05-assessment-casefile.md) | Evidence IDs, severity reasoning, false conclusions, ownership and retest |
-
-Eight evidence-driven exercises plus a restricted AWS policy decision model are included. Synthetic data and assumptions are explicit. Source review is not vendor certification or live-lab execution. 
+| [Object-read investigations](research/06-object-read-evidence.md) | CloudTrail prefix coverage, Azure Blob request attribution and Google Cloud audit exemptions |
 
 ## Interactive academy
 
-**[Open the learning portal (GitHub Pages, once enabled)](https://abhiik46.github.io/Cloud-VAPT-Academy/)** · [Run locally / Pages setup](PORTAL.md) · [Portal source](docs/index.html)
-
-A browser-based, dependency-free security learning console, not an official vendor product. Includes:
+The [portal](docs/index.html), [research studio](docs/research-studio.html) and [decision lab](docs/decision-lab.html) run in the browser. The decision lab includes 11 scored cases and a restricted same-account AWS policy model. Export a worksheet to retain the evidence IDs and notes.
 
 - 11 learning tracks connected to the original 24-week roadmap and local completion tracking.
 - Four animated, control-responsive exposure scenarios for AWS, Azure, GCP and Kubernetes.
@@ -47,7 +60,7 @@ A browser-based, dependency-free security learning console, not an official vend
 - PCI DSS/CIS evidence tracker, ten scored interview questions, incident research, local notes and downloadable progress.
 - Source radar with selected references reviewed on 10 December 2026 and on-demand public upstream tool release checks.
 
-Read the [CNAPP field guide](docs/07-cnapp-workflows.md). The original provider playbooks and labs remain intact. All simulation data is fictional; no vendor tenant or cloud API is connected. Pages must be activated in repository settings if it is not already enabled.
+For console concepts and scope limits, see the [CNAPP field guide](docs/07-cnapp-workflows.md). Simulator results concern fictional data. The portal's optional release check requests public GitHub metadata.
 
 ## Start here
 
@@ -94,18 +107,10 @@ python3 labs/analyze_inventory.py labs/fixtures/inventory.json
 
 The script reads synthetic local inventory and flags review conditions. It performs no network calls and does not evaluate actual provider permissions. Complete the exercise before proceeding to live, authorized read-only assessment.
 
-## What makes this an industrial curriculum?
+## How to verify a change
 
-- Control plane, identity plane, data plane and workload coverage.
-- Assessment scope, discovery gaps, validation confidence and business risk.
-- Scanner findings reconciled with actual configuration and asset criticality.
-- Detection engineering based on documented incidents, with synthetic exercises.
-- Remediation ownership, rollback, retesting and evidence protection.
+Run the [offline checks and browser suite](industrial/README.md#independent-checks). The daily workflow publishes source reachability and feed status as a downloadable artifact. Confirm the commit and timestamp before using it. [Actions history](https://github.com/abhiik46/Cloud-VAPT-Academy/actions)
 
 ## Responsible practice
 
 Use only owned or explicitly authorized environments and follow provider policies. The included fixtures are intentionally synthetic. Do not deploy insecure manifests, test arbitrary targets or publish customer evidence. This is a learning repository, not a production scanner or a claim of professional certification.
-
-## Status
-
-Interactive academy release (10 December 2026). The offline analyzer, fixtures, playbooks and report templates are included. Live cloud labs require your own authorized environment and are not pre-deployed or independently validated here. Contributions should cite primary sources, distinguish facts from hypotheses and include verification and cleanup instructions.

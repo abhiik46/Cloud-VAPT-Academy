@@ -9,11 +9,36 @@
 ## Query interpreter
 RQL supports a restricted config-from-cloud.resource grammar with optional where predicates, AND/OR grouping, equality/inequality, comparisons, contains and IN. XQL supports dataset, filter, fields, sort asc/desc, limit and comp count() as alias [by field]. Fields and several operators are training adaptations, not a full vendor implementation. Native references: [RQL examples](https://github.com/hlxsites/prisma-cloud-docs/blob/main/docs/en/enterprise-edition/content-collections/search-and-investigate/rql-examples.adoc) and [XQL stages](https://docs-cortex.paloaltonetworks.com/r/Cortex/Cortex-XQL-Command-Reference/Stages-List?contentId=khA3fsfS8DPZ_~KrLTmYhQ). Reject unsupported joins, JSON rule grammar, functions and pipeline stages; no eval or network execution. Data is fictional.
 
+### Practice dataset
+
+In Query studio, open the Azure investigation and load `storage_events`. The eight rows include a denied read, a metadata operation, an anonymous-looking row with missing identity, a different account and events either side of the ticket window. See the [worked timeline and expected result](../research/06-object-read-evidence.md). The local schema uses fixed-width UTC strings, numeric status codes and synthetic IDs.
+
+## Updating research records
+
+Edit [catalog.json](catalog.json), [incidents.json](incidents.json), [cves.json](cves.json), [graph.json](graph.json) or [query-fixtures.json](query-fixtures.json). Run `python3 industrial/build_research.py` to regenerate the four Markdown indexes and the offline browser snapshot together. Commit source records and generated files in the same change. The graph maps each control ID to its service, domain, evidence and mitigation. Keep all five relationships, including the provider's service link, when adding a control.
+
 ## Independent checks
-From repo root: `python3 industrial/check.py`, `python3 industrial/validate.py`, `node industrial/query-test.js`. For real browser testing install Playwright 1.51.0 and Chromium/Firefox, then run `python3 industrial/browser-test.py`. CI workflow runs these checks and tests desktop/mobile widths. Check Actions for actual results; a committed workflow does not prove it passed.
+Run from the repository root with Python 3.10+ and Node.js 18+.
+
+```bash
+python3 industrial/check.py
+python3 industrial/validate.py
+python3 industrial/local-integration.py
+node industrial/query-test.js
+```
+
+The validator checks local paths, case references, graph relationships, feed contracts and all generated files. Browser tests use Playwright 1.51.0, Chromium and Firefox. Install them in a virtual environment and run the same checks as Actions.
+
+```bash
+python3 -m pip install playwright==1.51.0
+python3 -m playwright install chromium firefox
+python3 industrial/browser-test.py
+```
+
+To select one engine, append `--browser firefox` or `--browser chromium`. The suite serves the academy on loopback and exercises all three pages at 1440 and 390 pixels. Network failures in the optional release check are simulated. Exports are parsed and checked before the browser closes.
 
 ## Automated freshness
-Daily workflow checks source reachability, public CISA KEV and Kubernetes CVE feeds, computes feed hashes and flags review dates older than 90 days. Artifacts contain per-source errors and CVE membership (null if unavailable). Compare successive artifacts to detect changed hashes. No auto-rewrite of factual claims or false dates. For updates, review official documents, change the catalog and browser snapshot together, and verify CI. A successful HTTP response is not fact-checking, and KEV does not establish local applicability.
+The daily workflow checks each distinct primary source in the control, CVE and incident records, public CISA KEV and Kubernetes CVE feeds, computes feed hashes and flags review dates older than 90 days. Artifacts contain per-source errors and CVE membership (null if unavailable). When the primary KEV feed is unavailable or invalid, the audit tries the official CISA mirror and retains the primary attempt in the artifact. Compare successive artifacts to detect changed hashes. No auto-rewrite of factual claims or false dates. For updates, review official documents, change the catalog and browser snapshot together, and verify CI. A successful HTTP response is not fact-checking, and KEV does not establish local applicability.
 
 ## Independently executed local lab
 [Local HTTP integration and recorded test result](LOCAL-INTEGRATION.md) — nine verified assertions, using fictional principals and localhost only. CI repeats the check.

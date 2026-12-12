@@ -25,5 +25,13 @@ az storage account list --output json
 Use the Azure portal and approved Graph read permissions for tenant review. Do not grant yourself directory-wide permissions to make a scan work. Record subscriptions and Graph scopes not covered.
 ## Scenario
 A deployment application has broad subscription permissions and persistent credentials. Establish actual role scope, owners and business dependency from configuration; assess credential expiry, federated identity options and logs. Do not retrieve secrets. Recommend managed identity or federated credentials, narrow role and controlled application consent. Validate via approved test identity after change.
+## An account still records SAS traffic after Shared Key is disabled
+
+In a fictional change review, the account has `AllowSharedKeyAccess=false` and the reporting application can still read its approved blob. The monitoring dashboard labels the request "SAS". The change manager asks whether the rollout failed.
+
+A service SAS or account SAS uses Shared Key. A user delegation SAS for Blob Storage uses Microsoft Entra credentials and can continue to work with this setting. A combined SAS metric does not identify the mechanism behind that one request.
+
+Request the issuance method and owner from the application inventory without collecting the SAS value. Confirm the resource ID, timing of the setting change and data-plane result. For the retest, use the approved application fixture and its intended authentication method. Record a separate policy exception for any remaining dependency on Shared Key. [Microsoft guidance on SAS types](https://learn.microsoft.com/en-us/azure/storage/common/shared-key-authorization-prevent) · [Object-read case Z3](../research/06-object-read-evidence.md)
+
 ## References
 [Entra](https://learn.microsoft.com/en-us/entra/) · [Azure RBAC](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview) · [Microsoft cloud security benchmark](https://learn.microsoft.com/en-us/security/benchmark/azure/) · [Defender for Cloud](https://learn.microsoft.com/en-us/azure/defender-for-cloud/)

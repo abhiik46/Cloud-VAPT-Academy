@@ -29,7 +29,7 @@ Troubleshooting sequence:
 
 Attack-path policies: the official Enterprise guide describes **Alerts > Overview**, filtering by **Policy Type: Attack Path**, then opening the alert count and alert ID. Inspect the associated relationships and policy evidence. A graph is a risk hypothesis until prerequisites and permissions are validated. For policy creation and automatic enablement, consult the tenant-specific guide.
 
-RQL is Prisma Cloud's query language. Investigate > Search supports RQL queries, including application queries. Learn the grammar from current documentation; the academy workbench deliberately implements a small independent filter DSL, not an RQL parser. Never assume a training query can be pasted into the real console.
+RQL is Prisma Cloud's query language. Investigate > Search supports RQL queries, including application queries. The portal's CNAPP console uses simple field filters. The [research studio](research-studio.html) adds a local RQL subset and an XQL pipeline interpreter. Verify the syntax and dataset fields in the licensed product before using a training example there.
 
 ## 3. Prisma Cloud Compute — workload security
 A Compute deployment includes Console management and supported workload protection components, depending on edition and deployment. Distinguish image/registry assessment, agentless snapshot-based scanning, Defender-based workload visibility and runtime protection. Agentless results alone do not demonstrate live runtime telemetry.
@@ -48,7 +48,7 @@ The selected Cortex documentation describes posture management, configuration as
 - Runtime response: preserve event evidence, validate affected identity and resource, scope impact, coordinate containment and verify recovery. A simulated case does not represent a real Cortex case action.
 
 ## 5. PCI DSS and CIS evidence
-Use the official PCI SSC document library for the applicable PCI DSS version (this training covers 4.0.1). Establish CDE boundaries, segmentation, applicability, service-provider responsibility, testing and evidence ownership. Review requirement families 1–12; this training tracker covers selected themes, not every requirement. CIS benchmarks are technology- and version-specific. Check the December 2026 update and select the exact target/version. A CNAPP dashboard does not certify PCI compliance or replace independent assessment.
+Use the official PCI SSC document library for the applicable PCI DSS version (this training covers 4.0.1). Establish CDE boundaries, segmentation, applicability, service-provider responsibility, testing and evidence ownership. Review requirement families 1–12; this training tracker covers selected themes, not every requirement. CIS benchmarks are technology- and version-specific. Record the target service, benchmark version, profile and any documented exceptions in the assessment file. A CNAPP dashboard does not certify PCI compliance or replace independent assessment.
 
 ## 6. Resident engineer workflow
 | Phase | Deliverable | Acceptance |
@@ -66,11 +66,14 @@ Interview answer structure: **context → observed evidence → investigation �
 The portal includes six diagnostic drills, four logical exposure models, synthetic inventory filtering, a simplified query workbench, compliance tracking and ten interview questions. State changes are local only. Use existing labs for evidence and report preparation. No cloud account, vendor API, agent or enforcement component is deployed by this repository.
 
 ## Sources
-- [Prisma Enterprise attack path policies](https://docs.prismacloud.io/en/enterprise-edition/content-collections/governance/attack-path-policies)
-- [Prisma Enterprise application queries](https://docs.prismacloud.io/en/enterprise-edition/content-collections/search-and-investigate/application-queries/application-queries)
-- [Prisma Compute WAAS v31](https://docs.prismacloud.io/en/compute-edition/31/admin-guide/waas/deploy_waas)
+
+The Prisma links below pin the guide text to its July 2026 repository snapshot. Verify navigation and entitlement against the edition deployed in your tenant.
+
+- [Prisma Enterprise attack path policies](https://github.com/hlxsites/prisma-cloud-docs/blob/7b50d6a8cf1e3caa64406a81cc06f95a97eee063/docs/en/enterprise-edition/content-collections/governance/attack-path-policies.adoc)
+- [Prisma Enterprise application queries](https://github.com/hlxsites/prisma-cloud-docs/blob/7b50d6a8cf1e3caa64406a81cc06f95a97eee063/docs/en/enterprise-edition/content-collections/search-and-investigate/application-queries/application-queries.adoc)
+- [Prisma Compute WAAS v31](https://github.com/hlxsites/prisma-cloud-docs/blob/7b50d6a8cf1e3caa64406a81cc06f95a97eee063/docs/en/compute-edition/31/admin-guide/waas/deploy-waas/deploy-waas.adoc)
 - [Cortex posture management](https://docs-cortex.paloaltonetworks.com/r/Cortex-CLOUD/Cortex-Cloud-Posture-Management-Documentation/What-is-Cortex-Cloud-Posture-Management?contentId=AXVNf2Q_7OI2iPjUluOvZA)
-- [Cortex identity XQL investigations](https://docs-cortex.paloaltonetworks.com/r/Cortex-CLOUD/Cortex-Cloud-Posture-Management-Documentation/Perform-advanced-Identity-Security-investigations-using-XQL?contentId=5nafsWYoJf67ZqrgQ8sJkw)
+- [Cortex identity XQL investigations](https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/cortex-cloud-identity-security/perform-advanced-identity-security-investigations-using-xql)
 - [Cortex release highlights](https://docs-cortex.paloaltonetworks.com/r/Cortex-CLOUD/Cortex-Cloud-Posture-Management-Release-Notes/Release-Highlights?contentId=Y7~b5ktuIx2TR9MKSmuvIA)
 - [CIS December 2026 updates](https://www.cisecurity.org/insights/blog/cis-benchmarks-december-2026-update)
 - [PCI SSC document library](https://www.pcisecuritystandards.org/document_library/)

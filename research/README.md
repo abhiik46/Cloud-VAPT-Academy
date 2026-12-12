@@ -1,7 +1,7 @@
 # Research handbook
-Version 0.3 | Source review: 2026-12-11 | Independent educational project
+Independent educational project · updated 12 December 2026
 
-The original roadmap is a syllabus, not a technical reference. This handbook supplies the missing reasoning and evidence. Read each chapter with the underlying documentation, reproduce the offline exercises, and record where the simplified model differs from actual provider behavior.
+Use these chapters to work a finding from the initial alert to the retest. Start with the request or event in question and keep the evidence IDs with your conclusion.
 
 | Chapter | Research question | Practical output |
 |---|---|---|
@@ -10,6 +10,7 @@ The original roadmap is a syllabus, not a technical reference. This handbook sup
 | [03 — CNAPP investigation](03-cnapp-investigation.md) | How do you distinguish connector, policy, evidence and runtime failures? | Triage report and acceptance test |
 | [04 — Cloud incident research](04-incident-research.md) | Which claims are documented and which controls would have changed the outcome? | Detection design and control assessment |
 | [05 — Evidence case file](05-assessment-casefile.md) | How does a consultant turn contradictory observations into an actionable finding? | Completed example with retest criteria |
+| [06 — Object-read investigations](06-object-read-evidence.md) | Can you prove which job read an object during a specific ten-minute window? | Three scored evidence cases and a replayable query |
 | [Interactive decision lab](../docs/decision-lab.html) | Can you reason through evidence rather than guess severity? | Offline case decisions with explanations |
 
 ## Research rules

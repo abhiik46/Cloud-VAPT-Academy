@@ -25,7 +25,15 @@ Effective access combines relevant identity policies, resource policies, inherit
 Exercise: Alice may read a test object but not change access; deployment workload may write a specific artifact but not administer IAM. Draw a permissions matrix and mark denied actions.
 
 ## 4. Vulnerability taxonomy
-CVE: known software flaw. Misconfiguration: insecure setting or design. Exposure: reachability or unauthorized access potential. Attack path: linked conditions enabling a plausible business impact. Compliance finding: departure from a selected baseline, not necessarily exploitable. VAPT combines coverage, evidence, authorized validation and remediation.
+| Observation | Classification | What to verify |
+|---|---|---|
+| A scanner names CVE-2024-21626 | Software vulnerability candidate | Match the installed runtime package and distribution release to the advisory |
+| A storage account permits anonymous access settings | Configuration observation | Inspect the named container and its access level |
+| A load balancer accepts public HTTPS | Network exposure | Match the listener to a documented service and owner |
+| The workload identity has a broad read grant near restricted storage | Possible access path | Check the exact resource, policy conditions and applicable restrictions |
+| An audit category falls outside the required retention window | Control deviation | Cite the applicable requirement and compare actual retention at the destination |
+
+A CVE ID identifies a vulnerability record. Applicability to a particular installation requires additional evidence. Try the [runtime case](05-containers-devsecops.md#when-a-scanner-flags-the-runtime) before assigning a patch ticket.
 ## 5. Tooling basics
 Learn JSON arrays/objects, YAML, Python file parsing, Git diffs, Docker build/run basics, Terraform plan vs apply. Use official CLI installation and isolated credentials. Never commit state, credentials, logs with personal data, or .env.
 ## 6. Assessment questions

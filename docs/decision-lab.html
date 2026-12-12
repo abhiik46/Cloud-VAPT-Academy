@@ -1,19 +1,225 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cloud VAPT | Evidence decision lab</title><style>
-:root{color-scheme:dark;--bg:#0b1420;--panel:#132338;--line:#33475d;--muted:#b0c4d6;--accent:#70e6c5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf5fc;font:15px/1.6 system-ui,sans-serif}header{padding:18px 5vw;border-bottom:1px solid var(--line)}main{max-width:1050px;margin:auto;padding:25px 18px}h1{font-size:clamp(26px,4vw,42px);line-height:1.15}h2,h3{line-height:1.3}a{color:#88bfff}button,select{font:inherit;color:inherit;background:#192d44;border:1px solid var(--line);padding:10px 14px;border-radius:8px;cursor:pointer}button:hover,button:focus-visible{border-color:var(--accent)}button.active{border-color:var(--accent);color:var(--accent)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.panel{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:12px 0}.muted{color:var(--muted)}.bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.option{display:block;width:100%;text-align:left;margin:8px 0}.record{border-bottom:1px solid var(--line);padding:12px 0}.record:last-child{border:0}.record small{color:var(--accent)}.response{border-left:3px solid var(--accent);padding:10px 14px;background:#153431;margin:14px 0}.wrong{border-color:#ffad8b;background:#352a32}.label{font-size:12px;text-transform:uppercase;color:var(--accent);letter-spacing:1.5px}label{display:block;margin:10px 0}select{width:100%;display:block;margin-top:5px}textarea{width:100%;background:#0b1420;color:inherit;border:1px solid var(--line);border-radius:6px;padding:10px;font:inherit;min-height:90px}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:700px){.grid{grid-template-columns:1fr}} </style></head><body><header><a href="index.html">← Academy console</a> · <a href="https://github.com/abhiik46/Cloud-VAPT-Academy/tree/main/research">Research handbook</a></header><main><p class="label">Research handbook / practical assessment</p><h1>Evidence decision lab</h1><p class="muted">Eight fictional cases. Review records before answering. Decisions concern the supplied evidence, not live provider behavior. No cloud connections or credentials.</p><div id="case"></div><section class="panel"><h2>Policy evaluation workbench</h2><p class="muted">Restricted same-account AWS read model only. Assumes all non-modeled service, account, endpoint and organizational restrictions are satisfied. Not an IAM policy simulator or a security decision tool for production.</p><div class="grid"><div><label>Identity policy grant<select id="identity"><option value="yes">Allows read</option><option value="no">No allow</option><option value="unknown">Unknown</option></select></label><label>Permissions boundary / session limit<select id="boundary"><option value="yes">Permits request / not applicable</option><option value="no">Omits read (implicit restriction)</option><option value="unknown">Unknown</option></select></label><label>Resource-based grant<select id="resource"><option value="none">None</option><option value="role">To role ARN</option><option value="session">Direct to role session ARN</option><option value="unknown">Unknown</option></select></label><label>Applicable explicit deny<select id="deny"><option value="no">None</option><option value="yes">Present</option><option value="unknown">Unknown</option></select></label><button id="evaluate">Evaluate modeled request</button></div><div id="decision" class="panel" role="status">Select evidence and evaluate.</div></div><p><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html">AWS authorization source ↗</a></p></section></main><script>
-const cases=[{"id":"AWS-01","title":"S3 role-session authorization","provider":"AWS","source":"01-aws-authorization.md","records":[["E01","Request","s3:GetObject; same-account role session; fixture object"],["E02","Identity","Identity policy allows the requested read"],["E03","Boundary","Permission boundary omits requested read"],["E04","Resource","Bucket policy grants directly to the active role-session ARN"],["E05","Restrictions","No applicable explicit deny; other applicable service/organization restrictions assumed satisfied for this exercise"]],"q":"What is the IAM decision in this restricted model?","choices":["Implicit deny because a boundary always limits every grant","Allowed under the stated direct-session grant semantics","Unknown because bucket policies never grant sessions"],"answer":1,"reason":"Direct same-account resource grants to a role session have special implicit-deny semantics. This does not establish successful real object retrieval. Role ARN grants differ."},{"id":"AWS-02","title":"Missing object telemetry","provider":"AWS","source":"01-aws-authorization.md","records":[["E01","Configuration","Management-event trail enabled"],["E02","Event selector","No relevant S3 object data events selected"],["E03","Incident ticket","No matching GetObject records in event history"],["E04","Classification","Restricted dataset"]],"q":"Can the analyst close a suspected object-access incident as disproven?","choices":["Yes; event history has no GetObject","No; object access remains indeterminate from these records","Yes; encryption proves objects were not read"],"answer":1,"reason":"Management event history is not object access telemetry. Record the coverage gap and seek other authorized sources; enabling collection now cannot recover the missing past."},{"id":"ENT-01","title":"Entra permissions plane","provider":"Azure","source":"02-entra-gcp-identity.md","records":[["E01","Azure RBAC","No role assignment at subscription"],["E02","Application","Service principal has app-only grant to an API"],["E03","API authorization","Exact resource and scope have not been resolved"],["E04","Conditional Access","Only human-user policy reviewed"]],"q":"What is the defensible result for access to the sensitive API?","choices":["Denied because no Azure subscription role exists","Allowed to all data because app-only grant exists","Indeterminate: inspect API-specific authorization and workload policy coverage"],"answer":2,"reason":"Directory grants, Azure RBAC and API data authorization are distinct. A human-user policy does not establish app-only policy enforcement."},{"id":"GCP-01","title":"Inherited permission and PAB","provider":"GCP","source":"02-entra-gcp-identity.md","records":[["E01","Allow","Inherited read grant covers requested resource"],["E02","Deny","No applicable explicit deny"],["E03","Boundary","Principal is subject to a PAB covering requested permission; no relevant PAB makes resource eligible"],["E04","Context","All relevant policies visible in this toy case"]],"q":"What does the evidence indicate?","choices":["Denied by resource eligibility restriction","Allowed because organization grant is inherited","Allowed because no deny policy exists"],"answer":0,"reason":"For a covered permission and stated PAB applicability, resource eligibility is a prerequisite, not a grant. In a live review, confirm supported permissions and all relevant bindings."},{"id":"PAN-01","title":"Prisma attack-path coverage","provider":"CNAPP","source":"03-cnapp-investigation.md","records":[["E01","Asset reconciliation","82 of 100 independently inventoried assets discovered"],["E02","Policy","Attack-path policy enabled"],["E03","Component rule","One required component rule disabled"],["E04","Alert overview","Zero alerts of this type"]],"q":"What is the correct acceptance decision?","choices":["Pass: no attack-path alerts","Fail coverage/rule acceptance; risk state not established","Close all findings as false positives"],"answer":1,"reason":"Asset coverage and constituent rules are prerequisites for interpretation. Restore scoped collection and required rules through approved changes, then verify canary behavior."},{"id":"PAN-02","title":"Cortex identity usage evidence","provider":"CNAPP","source":"03-cnapp-investigation.md","records":[["E01","Dataset","ciem_permissions_with_last_access"],["E02","Permission","Sensitive read permission, last_access_time = null"],["E03","Coverage","Activity ingestion scope not established"],["E04","Owner","Disaster recovery workload"]],"q":"How should this permission be handled?","choices":["Automatically revoke it as unused","Leave forever because it is a DR workload","Investigate usage coverage, owner need and approved change before narrowing"],"answer":2,"reason":"A null last-use field is not proof of non-use. DR and periodic workloads require appropriate observation windows and owner-approved verification."},{"id":"IR-01","title":"AI workload cost anomaly","provider":"AI","source":"04-incident-research.md","records":[["E01","Usage","100 daily requests baseline; 1,200 observed"],["E02","Identity","Recent role change"],["E03","Data audit","No evidence collected of retrieval"],["E04","Business","Planned batch activity unverified"]],"q":"What can the incident report claim now?","choices":["Observed consumption anomaly; investigate identity and business context; confidentiality impact unknown","Confirmed theft of training data","Confirmed nation-state attack"],"answer":0,"reason":"Separate observed consumption, financial exposure and confidentiality. Correlate approved changes, identity evidence and usage records; do not infer attribution."},{"id":"VAPT-01","title":"Conflicting payment platform evidence","provider":"Multi-cloud","source":"05-assessment-casefile.md","records":[["E01","Network","Public load balancer; private compute subnet"],["E02","IAM","Broad policy grant; boundary limits fixture prefix"],["E03","Storage","No direct session grant in fixture"],["E04","Key policy","Unavailable"],["E05","Package","Finding without deployed digest"]],"q":"What is appropriate to report?","choices":["Confirmed critical public data breach","No findings because compute is private","Confirmed configuration weakness; unresolved data access and deployed package applicability"],"answer":2,"reason":"The broad definition is observed but actual impact depends on effective authorization and additional service restrictions. Report independent evidence gaps and retest criteria."}];
-const base='https://github.com/abhiik46/Cloud-VAPT-Academy/blob/main/research/';
-const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let i=0,answers={},notes={};
-function evaluate(i,b,r,d){
- if(d==='yes')return ['DENIED','An applicable explicit deny prevails.'];
- if([i,b,r,d].includes('unknown'))return ['INDETERMINATE','At least one governing input is unknown; this conservative model does not infer a permit.'];
- if(r==='session')return ['ALLOWED IN MODEL','Direct same-account session grant; implicit identity and boundary restrictions in this scoped model do not block it.'];
- if(b==='no')return ['DENIED','Boundary/session restriction limits ordinary role/identity grants in this model.'];
- if(i==='yes'||r==='role')return ['ALLOWED IN MODEL','An applicable grant exists and the modeled restrictions permit it.'];
- return ['DENIED','No applicable grant; implicit deny.'];
-}
-function render(){const c=cases[i],a=answers[i];document.querySelector('#case').innerHTML='<div class="bar"><strong>'+Object.keys(answers).length+' / '+cases.length+' attempted</strong><span class="muted">'+cases.filter((c,j)=>answers[j]===c.answer).length+' correct</span>'+cases.map((c,j)=>'<button class="'+(i===j?'active':'')+'" data-case="'+j+'">'+(j+1)+'</button>').join('')+'</div><div class="grid"><section class="panel"><p class="label">'+esc(c.id)+' / '+esc(c.provider)+'</p><h2>'+esc(c.title)+'</h2>'+c.records.map(r=>'<div class="record"><small>'+esc(r[0])+' · '+esc(r[1])+'</small><div>'+esc(r[2])+'</div></div>').join('')+'</section><section class="panel"><h2>Decision</h2><p>'+esc(c.q)+'</p>'+c.choices.map((o,j)=>'<button class="option '+(a===j?'active':'')+'" data-answer="'+j+'">'+esc(o)+'</button>').join('')+(typeof a==='number'?'<div class="response '+(a===c.answer?'':'wrong')+'"><strong>'+(a===c.answer?'Supported':'Reassess')+'</strong><p>'+esc(c.reason)+'</p></div>':'')+'<label>Evidence notes<textarea id="notes" placeholder="What is missing? Which control owner? What retest?">'+esc(notes[i]||'')+'</textarea></label><p><a href="'+base+c.source+'">Read the technical chapter ↗</a></p></section></div><div class="bar"><button data-reset="1">Reset decisions</button><button data-export="1">Export case worksheet</button></div>'}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.case!==undefined){i=Number(b.dataset.case);render()}else if(b.dataset.answer!==undefined){answers[i]=Number(b.dataset.answer);render()}else if(b.dataset.reset){answers={};notes={};i=0;render()}else if(b.dataset.export){let report=cases.map((c,j)=>({id:c.id,answer:answers[j]===undefined?null:c.choices[answers[j]],correct:answers[j]===undefined?null:answers[j]===c.answer,notes:notes[j]||''}));const u=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='evidence-worksheet.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}else if(b.id==='evaluate'){const result=evaluate(...['identity','boundary','resource','deny'].map(x=>document.getElementById(x).value));document.getElementById('decision').innerHTML='<h3>'+esc(result[0])+'</h3><p>'+esc(result[1])+'</p>'}});
-document.addEventListener('input',e=>{if(e.target.id==='notes')notes[i]=e.target.value});
-render();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cloud VAPT | Evidence decision lab</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1420;
+        --panel: #132338;
+        --line: #33475d;
+        --muted: #b0c4d6;
+        --accent: #70e6c5;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: #edf5fc;
+        font:
+          15px/1.6 system-ui,
+          sans-serif;
+      }
+      header {
+        padding: 18px 5vw;
+        border-bottom: 1px solid var(--line);
+      }
+      main {
+        max-width: 1050px;
+        margin: auto;
+        padding: 25px 18px;
+      }
+      h1 {
+        font-size: clamp(26px, 4vw, 42px);
+        line-height: 1.15;
+      }
+      h2,
+      h3 {
+        line-height: 1.3;
+      }
+      a {
+        color: #88bfff;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        background: #192d44;
+        border: 1px solid var(--line);
+        padding: 10px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      button:hover,
+      button:focus-visible {
+        border-color: var(--accent);
+      }
+      button.active {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+      }
+      .panel {
+        padding: 20px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        margin: 12px 0;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .bar {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .option {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin: 8px 0;
+      }
+      .record {
+        border-bottom: 1px solid var(--line);
+        padding: 12px 0;
+      }
+      .record:last-child {
+        border: 0;
+      }
+      .record small {
+        color: var(--accent);
+      }
+      .response {
+        border-left: 3px solid var(--accent);
+        padding: 10px 14px;
+        background: #153431;
+        margin: 14px 0;
+      }
+      .wrong {
+        border-color: #ffad8b;
+        background: #352a32;
+      }
+      .label {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: var(--accent);
+        letter-spacing: 1.5px;
+      }
+      label {
+        display: block;
+        margin: 10px 0;
+      }
+      select {
+        width: 100%;
+        display: block;
+        margin-top: 5px;
+      }
+      textarea {
+        width: 100%;
+        background: #0b1420;
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 10px;
+        font: inherit;
+        min-height: 90px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 700px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      fieldset {
+        margin: 1rem 0;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      input[type="checkbox"] {
+        margin-right: 0.5rem;
+      }
+      .grid > * {
+        min-width: 0;
+      }
+      .record {
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="index.html">← Academy console</a> ·
+      <a href="https://github.com/abhiik46/Cloud-VAPT-Academy/tree/main/research">Research handbook</a>
+      · <a href="research-studio.html">Research studio</a>
+    </header>
+    <main>
+      <p class="label">Assessment workbook</p>
+      <h1>Evidence decision lab</h1>
+      <p class="muted">
+        Choose a case and decide what the records support. The three storage investigations also require
+        evidence IDs. Worksheets use fictional records and can be exported as JSON.
+      </p>
+      <div id="case"></div>
+      <section class="panel">
+        <h2>Policy evaluation workbench</h2>
+        <p class="muted">
+          Restricted same-account AWS read model only. Assumes all non-modeled service, account,
+          endpoint and organizational restrictions are satisfied. Not an IAM policy simulator or a
+          security decision tool for production.
+        </p>
+        <div class="grid">
+          <div>
+            <label
+              >Identity policy grant<select id="identity">
+                <option value="yes">Allows read</option>
+                <option value="no">No allow</option>
+                <option value="unknown">Unknown</option>
+              </select></label
+            ><label
+              >Permissions boundary / session limit<select id="boundary">
+                <option value="yes">Permits request / not applicable</option>
+                <option value="no">Omits read (implicit restriction)</option>
+                <option value="unknown">Unknown</option>
+              </select></label
+            ><label
+              >Resource-based grant<select id="resource">
+                <option value="none">None</option>
+                <option value="role">To role ARN</option>
+                <option value="session">Direct to role session ARN</option>
+                <option value="unknown">Unknown</option>
+              </select></label
+            ><label
+              >Applicable explicit deny<select id="deny">
+                <option value="no">None</option>
+                <option value="yes">Present</option>
+                <option value="unknown">Unknown</option>
+              </select></label
+            ><button id="evaluate">Evaluate modeled request</button>
+          </div>
+          <div id="decision" class="panel" role="status">Select evidence and evaluate.</div>
+        </div>
+        <p>
+          <a
+            href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html"
+            >AWS authorization source ↗</a
+          >
+        </p>
+      </section>
+    </main>
+    <script src="decision-cases.js"></script>
+    <script src="decision-lab.js"></script>
+  </body>
+</html>

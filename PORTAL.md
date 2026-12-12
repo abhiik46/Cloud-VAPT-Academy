@@ -1,7 +1,15 @@
 # Source maintenance and portal publishing
 
-## Run locally (no dependencies)
-Clone this repository and open docs/index.html in a browser. The portal is self-contained; local-storage availability varies for file URLs. For reliable local storage and relative-origin behavior, serve the docs folder: from the repository root run `python -m http.server 8000 --directory docs`, then visit http://localhost:8000. The portal links to the current main-branch study materials. Do not store actual client or secret material.
+## Run locally
+Clone this repository and open docs/index.html in a browser. The portal is self-contained; local-storage availability varies for file URLs. For reliable local storage and relative-origin behavior, serve the docs folder: from the repository root run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`, then visit http://127.0.0.1:8000. The portal links to the current main-branch study materials. Do not store actual client or secret material.
+
+| Local page | Purpose |
+|---|---|
+| [Academy](http://127.0.0.1:8000/) | Roadmap, inventory, interview and CNAPP exercises |
+| [Research studio](http://127.0.0.1:8000/research-studio.html) | Editable controls, advisories, incidents, graph and queries |
+| [Object-read cases](http://127.0.0.1:8000/decision-lab.html#LOG-AWS) | Cases 9–11 with evidence selection and JSON export |
+
+The main portal stores progress against the current origin. Decision worksheets and query edits last for the open page session. Export the worksheet before reloading. Use the same host and port when returning to saved progress.
 
 ## GitHub Pages
 In repository Settings > Pages select **Deploy from a branch**, branch **main**, folder **/docs**, and Save. The expected site URL is https://abhiik46.github.io/Cloud-VAPT-Academy/. The .nojekyll file permits direct static publishing. Pages activation is a repository setting; committing HTML alone does not activate it.

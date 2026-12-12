@@ -24,5 +24,11 @@ gcloud storage buckets list --project=LAB_PROJECT_ID
 Inspect organization/folder policy where authorized; project-level output alone does not capture all effective access. Confirm Cloud Audit Logs categories and data access logging.
 ## Scenario
 A service account has a broad basic role and a user-managed key. Verify role scope and key metadata without downloading private keys. Identify legitimate workloads, migration to workload identity federation and a narrowly scoped custom/predefined role. Test application functionality and review residual permissions.
+## A private bucket still serves a signed download
+
+A fictional analyst observes enforced public access prevention, a denied anonymous read and a successful signed download of the same object. All three observations can coexist. Public access prevention governs grants to public principals. A signed URL delegates a scoped operation using the signer's authority.
+
+Identify the signing service account, approved object scope, expiry and distribution channel from redacted metadata. Keep the URL itself out of the evidence file. Check whether the application still needs the sharing feature. A retest should compare the plain anonymous request, the authorized time-limited download and a request after expiry, using disposable records. Verify the outcome against the application's approved sharing policy. [Cloud Storage access prevention](https://docs.cloud.google.com/storage/docs/public-access-prevention) · [Audit coverage case G2](../research/06-object-read-evidence.md)
+
 ## Reading
 [Google IAM](https://cloud.google.com/iam/docs) · [Cloud Audit Logs](https://cloud.google.com/logging/docs/audit) · [Security Command Center](https://cloud.google.com/security-command-center/docs)

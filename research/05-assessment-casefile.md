@@ -18,20 +18,28 @@ Sponsor: fictional payments security manager. In scope: test account 11111111111
 | E07 | CloudTrail management event collection enabled; relevant S3 data events not selected | Object-level historical access cannot be concluded |
 | E08 | Asset inventory shows package finding, deployed image digest unavailable | Software issue needs deployed-artifact verification |
 
-## Finding CV-001: Excessively broad identity-policy definition
+## Finding PAY-001 · Excessively broad identity-policy definition
 Severity: Medium (training judgment); confidence: high in configuration, low in material impact. E03 confirms broad grant text, E04 and E05 indicate narrower effective scope in this simplified context. No unauthorized object read proven. E06 means the complete sensitive-resource authorization chain cannot be evaluated. Avoid calling this a critical data breach.
 
 Risk: future boundary removal, identity reuse or policy drift may expose unintended resources. Current apparent control is a compensating boundary, not justification for unrestricted grant design.
 Owner: platform IAM. Proposed fix: narrow role policy to required approved resource/action; keep boundary guardrails. Dependency: determine legitimate reports prefixes and periodic workload requirements.
 Retest: compare policy diff, evaluate exact read request in supported simulation, confirm approved synthetic object read remains possible and disallowed synthetic resource remains denied through approved test identity; verify business functionality. Record any unsupported context.
 
-## Finding CV-002: Object-level telemetry gap
+## Finding PAY-002 · Object-level telemetry gap
 Severity: High (training judgment for restricted-data environment); confidence: high in fixture. E07 indicates no relevant object data collection. Management events alone cannot reconstruct historical object reads. No evidence of theft is claimed.
 
 Owner: cloud logging team. Fix: review applicable requirements, cost and storage retention; select appropriate data events and central protected delivery. Verify events using authorized benign operations and confirm search/retention/alerting. This does not recover missing historical data.
 
-## Observation CV-003: Unresolved workload vulnerability
+## Observation PAY-003 · Unresolved workload vulnerability
 Status: needs evidence, no verified severity assignment. E08 does not prove the affected component is deployed. Request image digest, scan timestamp, package/version, runtime deployment mapping, advisory applicability and fix availability. Retest after rebuild and rollout. Public LB exposure should not be copied onto the private workload without network evidence.
+
+## Closure review
+
+| Ticket | Closure evidence | If the change fails |
+|---|---|---|
+| PAY-001 · [CV-002](../industrial/ENCYCLOPEDIA.md) | The scoped role permits the approved reports job, the out-of-scope read is denied in the model and the owner signs the change | Restore the last approved role policy under change control and preserve the boundary. Reopen the ticket. |
+| PAY-002 · CV-007 | A benign object read inside the protected prefix reaches the required destination with the expected principal, key and time | Preserve working collectors, compare selector revisions and report the start of the gap. Repeat the [object-read investigation](06-object-read-evidence.md). |
+| PAY-003 · CV-036 | The runtime owner supplies the deployed digest, the scanner links its package finding to that artifact and a second observation verifies rollout | If the old artifact still runs, keep the deployment task open. If the digest remains unknown, report a verification gap. |
 
 ## Executive summary
 One identity-design issue, one logging gap and one unresolved vulnerability observation. No direct customer data exposure or confirmed exploitation shown by this case. Prioritize logging coverage and privilege design; do not report an invented breach. Risk status is specific to the supplied fictional evidence.

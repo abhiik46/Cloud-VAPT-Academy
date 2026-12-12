@@ -317,7 +317,7 @@
     },
     {
       "id": "CV-011",
-      "label": "Cluster API unrestricted by network policy",
+      "label": "Unrestricted public cluster API endpoint",
       "type": "condition"
     },
     {
