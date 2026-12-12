@@ -1,14 +1,9 @@
 """Scheduled upstream freshness audit. Read-only public sources; reports failures honestly."""
 from pathlib import Path
 from datetime import date, datetime, timezone
-import concurrent.futures, json, urllib.request, urllib.error, hashlib, sys
+import concurrent.futures, json, urllib.request, urllib.error, hashlib, re, sys
 ROOT=Path(__file__).resolve().parents[1]
 def read(p): return json.loads((ROOT/p).read_text())
-controls=read("industrial/catalog.json")["controls"]
-cves=read("industrial/cves.json")
-incidents=read("industrial/incidents.json")
-records=controls+cves+incidents
-sources=sorted({r["source"] for r in records})
 KEV="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 K8S="https://kubernetes.io/docs/reference/issues-security/official-cve-feed/index.json"
 def request(url, method="GET", cap=12_000_000):
@@ -30,22 +25,74 @@ def feed(url):
         status,final,data,_=request(url)
         return {"url":url,"status":status,"final":final,"sha256":hashlib.sha256(data).hexdigest(),"data":json.loads(data)}
     except Exception as e: return {"url":url,"error":str(e)}
-with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
-    checks=list(ex.map(probe,sources))
-kev=feed(KEV); k8s=feed(K8S)
-kev_data=kev.pop("data",None); k8s_data=k8s.pop("data",None)
-kev_ids={v["cveID"] for v in kev_data.get("vulnerabilities",[]) if "cveID" in v} if isinstance(kev_data,dict) else None
-k8s_ids={item.get("id") for item in k8s_data.get("items",[])} if isinstance(k8s_data,dict) else set()
-# JSON Feed item ids are not necessarily bare CVEs. Compare textual serialized feed conservatively.
-k8s_text=json.dumps(k8s_data) if k8s_data is not None else None
-now=date.today()
-stale=[r["id"] for r in records if (now-date.fromisoformat(r["reviewed"])).days>90]
-report={"checked_at":datetime.now(timezone.utc).isoformat(),"sources":checks,"feeds":{"kev":kev,"kubernetes":k8s},"review_overdue":stale,
- "cves":[{"id":r["id"],"in_kev":None if kev_ids is None else r["id"] in kev_ids,"mentioned_in_k8s_feed":None if k8s_text is None else r["id"] in k8s_text} for r in cves],
- "limitations":"Reachable URL is not proof of claim accuracy. Feed hash and membership indicate changes for editorial review, not automatically verified applicability. Null means unavailable."}
-out=ROOT/"reports";out.mkdir(exist_ok=True)
-(out/"freshness.json").write_text(json.dumps(report,indent=2))
-failures=sum("error" in r for r in checks)
-print(f"Sources checked: {len(checks)}; errors: {failures}; review overdue: {len(stale)}; KEV: {'available' if kev_ids is not None else 'unavailable'}; Kubernetes feed: {'available' if k8s_text is not None else 'unavailable'}")
-# Degraded results stay visible in artifact; CI status is nonzero for review.
-sys.exit(1 if failures or kev_ids is None or k8s_text is None or stale else 0)
+CVE_ID = re.compile(r"\bCVE-[0-9]{4}-[0-9]{4,}\b", re.IGNORECASE)
+
+def cve_membership(payload, kind):
+    if kind == "kev":
+        rows = payload.get("vulnerabilities") if isinstance(payload, dict) else None
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("CISA KEV vulnerabilities must be a non-empty array")
+        if any(not isinstance(row, dict) or not isinstance(row.get("cveID"), str)
+               or CVE_ID.fullmatch(row["cveID"]) is None for row in rows):
+            raise ValueError("CISA KEV entry has an invalid CVE identifier")
+        if type(payload.get("count")) is not int or payload["count"] != len(rows):
+            raise ValueError("CISA KEV count does not match the entries")
+        return {row["cveID"].upper() for row in rows}
+    if kind == "kubernetes":
+        items = payload.get("items") if isinstance(payload, dict) else None
+        if not isinstance(items, list) or not items:
+            raise ValueError("Kubernetes feed items must be a non-empty array")
+        if any(not isinstance(item, dict) or not isinstance(item.get("title"), str)
+               or not item["title"].strip() for item in items):
+            raise ValueError("Kubernetes feed entry has no title")
+        # Mentions are not proof that an advisory applies to the learner's product.
+        ids = {ident.upper() for ident in CVE_ID.findall(json.dumps(items))}
+        if not ids:
+            raise ValueError("Kubernetes feed contains no recognizable CVE identifiers")
+        return ids
+    raise ValueError(f"unknown feed kind: {kind}")
+
+def checked_feed(url, kind):
+    result = feed(url)
+    payload = result.pop("data", None)
+    if "error" in result:
+        return result, None
+    try:
+        return result, cve_membership(payload, kind)
+    except ValueError as exc:
+        result["error"] = str(exc)
+        return result, None
+
+def main():
+    controls = read("industrial/catalog.json")["controls"]
+    cves = read("industrial/cves.json")
+    incidents = read("industrial/incidents.json")
+    records = controls + cves + incidents
+    sources = sorted({record["source"] for record in records})
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+        checks = list(ex.map(probe, sources))
+    kev, kev_ids = checked_feed(KEV, "kev")
+    k8s, k8s_ids = checked_feed(K8S, "kubernetes")
+    now = date.today()
+    stale = [r["id"] for r in records if (now-date.fromisoformat(r["reviewed"])).days > 90]
+    report = {
+        "checked_at": datetime.now(timezone.utc).isoformat(),
+        "sources": checks, "feeds": {"kev": kev, "kubernetes": k8s},
+        "review_overdue": stale,
+        "cves": [{"id": r["id"],
+                  "in_kev": None if kev_ids is None else r["id"].upper() in kev_ids,
+                  "mentioned_in_k8s_feed": None if k8s_ids is None else r["id"].upper() in k8s_ids}
+                 for r in cves],
+        "limitations": "Reachable URL is not proof of claim accuracy. Feed hash and exact CVE ID mentions indicate changes for editorial review, not automatically verified applicability. Null means unavailable or invalid.",
+    }
+    out = ROOT / "reports"
+    out.mkdir(exist_ok=True)
+    (out / "freshness.json").write_text(json.dumps(report, indent=2))
+    failures = sum("error" in result for result in checks)
+    print(f"Sources checked: {len(checks)}; errors: {failures}; review overdue: {len(stale)}; "
+          f"KEV: {'available' if kev_ids is not None else 'unavailable'}; "
+          f"Kubernetes feed: {'available' if k8s_ids is not None else 'unavailable'}")
+    return 1 if failures or kev_ids is None or k8s_ids is None or stale else 0
+
+if __name__ == "__main__":
+    sys.exit(main())
