@@ -5,6 +5,7 @@ import concurrent.futures, json, urllib.request, urllib.error, hashlib, re, sys
 ROOT=Path(__file__).resolve().parents[1]
 def read(p): return json.loads((ROOT/p).read_text())
 KEV="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+KEV_MIRROR="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
 K8S="https://kubernetes.io/docs/reference/issues-security/official-cve-feed/index.json"
 def request(url, method="GET", cap=12_000_000):
     req=urllib.request.Request(url,method=method,headers={"User-Agent":"Cloud-VAPT-Academy-Research/1.0","Accept":"application/json,text/html,*/*"})
@@ -42,9 +43,10 @@ def cve_membership(payload, kind):
         items = payload.get("items") if isinstance(payload, dict) else None
         if not isinstance(items, list) or not items:
             raise ValueError("Kubernetes feed items must be a non-empty array")
-        if any(not isinstance(item, dict) or not isinstance(item.get("title"), str)
-               or not item["title"].strip() for item in items):
-            raise ValueError("Kubernetes feed entry has no title")
+        # JSON Feed item titles are optional; use the required item ID.
+        if any(not isinstance(item, dict) or not isinstance(item.get("id"), str)
+               or not item["id"].strip() for item in items):
+            raise ValueError("Kubernetes feed entry has no ID")
         # Mentions are not proof that an advisory applies to the learner's product.
         ids = {ident.upper() for ident in CVE_ID.findall(json.dumps(items))}
         if not ids:
@@ -72,6 +74,10 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
         checks = list(ex.map(probe, sources))
     kev, kev_ids = checked_feed(KEV, "kev")
+    if kev_ids is None:
+        primary = kev
+        kev, kev_ids = checked_feed(KEV_MIRROR, "kev")
+        kev["primary_attempt"] = primary
     k8s, k8s_ids = checked_feed(K8S, "kubernetes")
     now = date.today()
     stale = [r["id"] for r in records if (now-date.fromisoformat(r["reviewed"])).days > 90]
